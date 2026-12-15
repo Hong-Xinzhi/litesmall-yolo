@@ -42,6 +42,7 @@
 | 17 | 2026-12-15 | 实施规划 | 确认修订后的设计文档。 | 读取 writing-plans 方法；复核本机显卡驱动、CUDA UMD 13.4、无 Python 且无 winget；编写 10 个测试先行的实施任务，覆盖环境、数据转换与按序列划分、LiteC2f、P2 回退、训练评测、推理计数、实验汇总、真实训练、B 完整复现和课程提交检查。未安装软件、未下载数据、未编写项目代码。 | 实施计划待确认后选择执行方式；用户尚未授权安装 Python 或下载外部数据。 | `docs/superpowers/plans/2026-12-15-litesmall-yolo-implementation.md`, `docs/ai-usage-log.md` |
 | 18 | 2026-12-15 | 实施计划修订 | 要求在每个步骤后标明由谁实现。 | 检查计划中的 65 个步骤，为每一步增加“实现人”字段：49 步为 A、14 步为 B、2 步由 A/B 联合执行；并在计划中说明步骤数量不等于贡献比例，最终仍按 A 60%、B 40% 与工作证据统计。 | 步骤级分工作为后续执行与留痕依据。 | `docs/superpowers/plans/2026-12-15-litesmall-yolo-implementation.md`, `docs/ai-usage-log.md` |
 | 19 | 2026-12-15 | 执行方式调整 | 先选择内联执行，随后改为由 A 手动执行。 | 已读取 executing-plans 与 using-git-worktrees 方法并检查当前仍位于 `master`；在请求创建隔离 worktree 父目录时被用户中止，未创建目录、分支或 worktree，也未运行安装、代码或测试命令。随后按用户要求改为只提供逐步指导，由 A 在本机手动执行并反馈结果。 | 采用手动执行模式；Codex 不代为创建 worktree、安装环境或执行训练。 | `docs/ai-usage-log.md` |
+| 20 | 2026-12-15 | 手动执行排错 | A 在 PowerShell 中执行 `git switch -c codex/litesmall-yolo`，终端报错 `not a git repository`。 | 根据截图判断当前目录是 `C:\Users\洪新志`，不是项目仓库目录；指导 A 先用 `Set-Location -LiteralPath` 进入项目根目录，再查看分支状态并创建 `codex/litesmall-yolo` 分支。 | 待 A 切换正确目录后重新执行；未修改代码或环境。 | `docs/ai-usage-log.md` |
 
 ## 关键决策摘要
 
