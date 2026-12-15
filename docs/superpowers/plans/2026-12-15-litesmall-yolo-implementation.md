@@ -23,6 +23,7 @@
 - 数据划分：VisDrone 文件名按 `rsplit("_d_", 1)[0]` 取序列 ID；同一序列不能跨集合；官方 train 按序列抽取约 4000 张，按约 7:1 分到 train/val；官方 val 548 张只作 test。
 - 不提交 VisDrone 图片、数据集压缩包、个人路径、账号、API 密钥或课程私有文件。
 - 代码修改采用测试先行；每个任务完成后运行对应测试并单独提交。
+- 每个步骤后的“实现人”表示实际执行该步骤并留下 Git/文档记录的人；步骤数量不直接等同于贡献百分比，最终按设计文档的 A 60%、B 40% 和工作证据统计，B 的文献调研与报告校对在后续文档任务中记录。
 - 所有大模型工具和交互继续写入 `docs/ai-usage-log.md`；真实截图只能使用实际界面截图，不生成伪造截图。
 - 课程要求：README 必须含五个指定章节；报告正文必须含公开仓库 URL；压缩包为 `组长姓名--报告名.zip` 并同时包含 Word、PDF；报告使用 `docs/report/人工智能课程报告模板.docx`。
 
@@ -42,6 +43,7 @@
 - Produces: `src` 可导入包；pytest 可从仓库根目录发现测试；虚拟环境可运行 CUDA 版 PyTorch 与 Ultralytics。
 
 - [ ] **Step 1: 安装 Python 3.12 和虚拟环境**
+  - **实现人：A**
 
 下载官方 Python 3.12.10 Windows 安装包，校验数字签名后静默安装；该步骤需要联网并修改本机软件，执行前请求用户批准：
 
@@ -62,6 +64,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 ```
 
 - [ ] **Step 2: 安装支持 RTX 5060 的 CUDA 版 PyTorch 和项目依赖**
+  - **实现人：A**
 
 优先使用 PyTorch 官方 CUDA 12.8 轮子；如果官方当前索引已迁移，按 PyTorch 官网 Windows CUDA 安装页给出的最新命令执行，并记录实际 CUDA 标签：
 
@@ -75,6 +78,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: 输出 PyTorch 版本、CUDA 版本、张量结果 `8.0` 和 `NVIDIA GeForce RTX 5060 Laptop GPU`。
 
 - [ ] **Step 3: 写失败测试**
+  - **实现人：A**
 
 创建 `tests/test_environment.py`：
 
@@ -86,6 +90,7 @@ def test_project_package_imports():
 ```
 
 - [ ] **Step 4: 运行测试确认失败**
+  - **实现人：A**
 
 Run:
 
@@ -97,6 +102,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: FAIL，提示无法导入 `src`。
 
 - [ ] **Step 5: 创建最小项目骨架**
+  - **实现人：A**
 
 创建 `src/__init__.py`，内容为：
 
@@ -130,6 +136,7 @@ data/visdrone_yolo/
 ```
 
 - [ ] **Step 6: 运行测试确认通过**
+  - **实现人：A**
 
 Run:
 
@@ -141,6 +148,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: `1 passed`。
 
 - [ ] **Step 7: 固定依赖版本**
+  - **实现人：A**
 
 运行以下命令打印精确版本：
 
@@ -152,6 +160,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 将输出结果原样写入 `requirements.txt`，不要保留范围版本。
 
 - [ ] **Step 8: Commit**
+  - **实现人：A**
 
 ```powershell
 git add .gitignore pyproject.toml requirements.txt src/__init__.py tests/test_environment.py
@@ -176,6 +185,7 @@ git commit -m "chore: bootstrap Python environment and tests"
   - `format_yolo_box(box: YoloBox) -> str`
 
 - [ ] **Step 1: 写失败测试**
+  - **实现人：A**
 
 创建 `tests/test_visdrone.py`：
 
@@ -219,6 +229,7 @@ def test_parse_annotation_filters_ignored_and_clips_bbox():
 ```
 
 - [ ] **Step 2: 运行测试确认失败**
+  - **实现人：A**
 
 Run:
 
@@ -230,6 +241,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: FAIL，提示无法导入 `src.data.visdrone`。
 
 - [ ] **Step 3: 实现解析模块**
+  - **实现人：A**
 
 创建 `src/data/__init__.py`：
 
@@ -361,6 +373,7 @@ def format_yolo_box(box: YoloBox) -> str:
 ```
 
 - [ ] **Step 4: 运行测试确认通过**
+  - **实现人：A**
 
 Run:
 
@@ -372,6 +385,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: `2 passed`。
 
 - [ ] **Step 5: Commit**
+  - **实现人：A**
 
 ```powershell
 git add src/data/__init__.py src/data/visdrone.py tests/test_visdrone.py
@@ -396,6 +410,7 @@ git commit -m "feat: parse and convert VisDrone annotations"
   - `validate_dataset(root: Path) -> dict[str, int]`
 
 - [ ] **Step 1: 写失败测试**
+  - **实现人：B**
 
 创建 `tests/test_dataset_preparation.py`：
 
@@ -449,6 +464,7 @@ def test_prepare_dataset_writes_yolo_layout_and_validation_passes(tmp_path: Path
 ```
 
 - [ ] **Step 2: 运行测试确认失败**
+  - **实现人：B**
 
 Run:
 
@@ -460,6 +476,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: FAIL，提示模块不存在。
 
 - [ ] **Step 3: 实现数据准备**
+  - **实现人：B**
 
 创建 `src/data/prepare_dataset.py`，核心实现如下：
 
@@ -661,6 +678,7 @@ if __name__ == "__main__":
 ```
 
 - [ ] **Step 4: 运行测试确认通过**
+  - **实现人：B**
 
 Run:
 
@@ -672,6 +690,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: `2 passed`。
 
 - [ ] **Step 5: Commit**
+  - **实现人：B**
 
 ```powershell
 git add src/data/prepare_dataset.py src/data/validate_dataset.py tests/test_dataset_preparation.py
@@ -695,6 +714,7 @@ git commit -m "feat: prepare sequence-grouped VisDrone dataset"
   - `convert_c2f_to_lite(model, layer_indices: list[int] | None = None) -> list[int]`
 
 - [ ] **Step 1: 写失败测试**
+  - **实现人：A**
 
 创建 `tests/test_lite_modules.py`：
 
@@ -730,6 +750,7 @@ def test_convert_c2f_reduces_parameters_and_preserves_shape():
 ```
 
 - [ ] **Step 2: 运行测试确认失败**
+  - **实现人：A**
 
 Run:
 
@@ -741,6 +762,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: FAIL，提示模块不存在。
 
 - [ ] **Step 3: 实现轻量模块**
+  - **实现人：A**
 
 创建 `src/models/__init__.py`：
 
@@ -810,6 +832,7 @@ def convert_c2f_to_lite(model: nn.Module, layer_indices: list[int] | None = None
 ```
 
 - [ ] **Step 4: 运行测试确认通过**
+  - **实现人：A**
 
 Run:
 
@@ -821,6 +844,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: `1 passed`。
 
 - [ ] **Step 5: Commit**
+  - **实现人：A**
 
 ```powershell
 git add src/models/__init__.py src/models/lite.py tests/test_lite_modules.py
@@ -847,6 +871,7 @@ git commit -m "feat: add LiteBottleneck and C2f conversion"
   - `select_final_variant(rows: dict[str, dict[str, float]]) -> str`
 
 - [ ] **Step 1: 写失败测试**
+  - **实现人：A**
 
 创建 `tests/test_model_builder.py`：
 
@@ -898,6 +923,7 @@ def test_final_variant_prefers_lightweight_candidate():
 ```
 
 - [ ] **Step 2: 运行测试确认失败**
+  - **实现人：A**
 
 Run:
 
@@ -909,6 +935,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: FAIL，提示模块或配置不存在。
 
 - [ ] **Step 3: 创建基线 YAML**
+  - **实现人：A**
 
 创建 `configs/models/yolov8n_baseline.yaml`：
 
@@ -946,6 +973,7 @@ head:
 ```
 
 - [ ] **Step 4: 创建轻量 P2 YAML**
+  - **实现人：A**
 
 创建 `configs/models/yolov8n_p2.yaml`：
 
@@ -989,6 +1017,7 @@ head:
 ```
 
 - [ ] **Step 5: 实现模型构建与预检**
+  - **实现人：A**
 
 创建 `src/models/build.py`：
 
@@ -1104,6 +1133,7 @@ if __name__ == "__main__":
 ```
 
 - [ ] **Step 6: 运行测试确认通过**
+  - **实现人：A**
 
 Run:
 
@@ -1115,6 +1145,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: `3 passed`。
 
 - [ ] **Step 7: Commit**
+  - **实现人：A**
 
 ```powershell
 git add configs/models/yolov8n_baseline.yaml configs/models/yolov8n_p2.yaml src/models/build.py src/models/preflight.py tests/test_model_builder.py
@@ -1141,6 +1172,7 @@ git commit -m "feat: add E0-E3 models and lightweight preflight"
   - `measure_fps(model, imgsz: int, device: str, warmup: int, iterations: int, allow_cpu: bool) -> dict`
 
 - [ ] **Step 1: 写失败测试**
+  - **实现人：A**
 
 创建 `tests/test_cli_helpers.py`：
 
@@ -1184,6 +1216,7 @@ def test_measure_fps_runs_on_cpu_with_dummy_model():
 ```
 
 - [ ] **Step 2: 运行测试确认失败**
+  - **实现人：A**
 
 Run:
 
@@ -1195,6 +1228,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: FAIL，提示模块不存在。
 
 - [ ] **Step 3: 创建训练配置和训练入口**
+  - **实现人：A**
 
 创建 `configs/train.yaml`：
 
@@ -1282,6 +1316,7 @@ if __name__ == "__main__":
 ```
 
 - [ ] **Step 4: 创建评估入口**
+  - **实现人：A**
 
 创建 `src/evaluate.py`：
 
@@ -1339,6 +1374,7 @@ if __name__ == "__main__":
 ```
 
 - [ ] **Step 5: 创建基准测试入口**
+  - **实现人：A**
 
 创建 `src/benchmark.py`：
 
@@ -1424,6 +1460,7 @@ if __name__ == "__main__":
 ```
 
 - [ ] **Step 6: 运行测试确认通过**
+  - **实现人：A**
 
 Run:
 
@@ -1435,6 +1472,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: `3 passed`。
 
 - [ ] **Step 7: Commit**
+  - **实现人：A**
 
 ```powershell
 git add configs/train.yaml src/train.py src/evaluate.py src/benchmark.py tests/test_cli_helpers.py
@@ -1457,6 +1495,7 @@ git commit -m "feat: add training evaluation and benchmark CLIs"
   - 输出：带框图片/视频、`counts.csv`、`summary.json`
 
 - [ ] **Step 1: 写失败测试**
+  - **实现人：A**
 
 创建 `tests/test_predict.py`：
 
@@ -1511,6 +1550,7 @@ def test_inference_rejects_missing_source(tmp_path: Path):
 ```
 
 - [ ] **Step 2: 运行测试确认失败**
+  - **实现人：A**
 
 Run:
 
@@ -1522,6 +1562,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: FAIL，提示模块不存在。
 
 - [ ] **Step 3: 实现推理应用**
+  - **实现人：A**
 
 创建 `src/predict.py`：
 
@@ -1692,6 +1733,7 @@ if __name__ == "__main__":
 ```
 
 - [ ] **Step 4: 运行测试确认通过**
+  - **实现人：A**
 
 Run:
 
@@ -1703,6 +1745,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: `2 passed`。
 
 - [ ] **Step 5: 增加视频冒烟测试**
+  - **实现人：A**
 
 在 `tests/test_predict.py` 增加：
 
@@ -1725,6 +1768,7 @@ def test_video_inference_writes_video_and_frame_counts(tmp_path: Path):
 重新运行 `pytest tests/test_predict.py -q`，Expected: `3 passed`。
 
 - [ ] **Step 6: Commit**
+  - **实现人：A**
 
 ```powershell
 git add src/predict.py tests/test_predict.py
@@ -1751,6 +1795,7 @@ git commit -m "feat: add image and video inference with class counts"
   - `assets/figures/per_class_ap.png`
 
 - [ ] **Step 1: 写失败测试**
+  - **实现人：B**
 
 创建 `tests/test_results_pipeline.py`：
 
@@ -1797,6 +1842,7 @@ def test_aggregate_and_plot_results(tmp_path: Path):
 ```
 
 - [ ] **Step 2: 运行测试确认失败**
+  - **实现人：B**
 
 Run:
 
@@ -1808,6 +1854,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: FAIL，提示模块不存在。
 
 - [ ] **Step 3: 实现结果汇总**
+  - **实现人：B**
 
 创建 `src/aggregate_results.py`：
 
@@ -1861,6 +1908,7 @@ if __name__ == "__main__":
 ```
 
 - [ ] **Step 4: 实现图表生成**
+  - **实现人：B**
 
 创建 `src/plot_results.py`：
 
@@ -1927,6 +1975,7 @@ if __name__ == "__main__":
 ```
 
 - [ ] **Step 5: 实现四组实验编排**
+  - **实现人：A**
 
 创建 `src/run_experiments.py`：
 
@@ -1989,6 +2038,7 @@ if __name__ == "__main__":
 ```
 
 - [ ] **Step 6: 运行测试确认通过**
+  - **实现人：B**
 
 Run:
 
@@ -2000,6 +2050,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: `1 passed`。
 
 - [ ] **Step 7: 运行所有单元测试**
+  - **实现人：A**
 
 Run:
 
@@ -2011,6 +2062,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: 所有已有测试均为 `passed`。
 
 - [ ] **Step 8: Commit**
+  - **实现人：A**
 
 ```powershell
 git add src/aggregate_results.py src/plot_results.py src/run_experiments.py tests/test_results_pipeline.py
@@ -2036,6 +2088,7 @@ git commit -m "feat: orchestrate experiments and plot results"
 - Produces: 四组可复核指标、权重、日志和图表
 
 - [ ] **Step 1: 官方获取 VisDrone 与 `yolov8n.pt`**
+  - **实现人：B**
 
 从 VisDrone 官方仓库或官方授权入口下载 `VisDrone2019-DET-train.zip`、`VisDrone2019-DET-val.zip`，解压到：
 
@@ -2059,6 +2112,7 @@ Get-FileHash 'weights\yolov8n.pt' -Algorithm SHA256
 将官方 URL、访问日期、使用条款、压缩包名称、SHA256、预期路径和下载注意事项写入 `data/README.md`。
 
 - [ ] **Step 2: 准备并校验按序列划分的数据集**
+  - **实现人：B**
 
 Run:
 
@@ -2071,6 +2125,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: 命令成功；`split_manifest.csv` 显示 train、val、test 序列互不相交；实际图片数写入报告。
 
 - [ ] **Step 3: 运行模型静态预检**
+  - **实现人：A**
 
 Run:
 
@@ -2082,6 +2137,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: 生成 `runs/preflight/model_metrics.csv` 和 `selection.json`。若输出 `selected=E3_16`，后续 E3 使用 16 通道；若输出 `selected=E1`，最终轻量化模型使用 E1，E3 仅作探索对照；若输出 `selected=NONE`，停止并报告负结果。
 
 - [ ] **Step 4: 做 2 epoch 显存冒烟**
+  - **实现人：A**
 
 Run:
 
@@ -2093,6 +2149,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 Expected: 2 个 epoch 正常结束且不 OOM。若 OOM，将后续四组的 `batch` 统一改为 4，重新运行冒烟；四组实验不得使用不同 batch size。
 
 - [ ] **Step 5: 运行完整四组实验**
+  - **实现人：A**
 
 Run:
 
@@ -2111,6 +2168,7 @@ Expected:
 - 若最终模型是 E1 或 E3，必须同时满足参数量和 GFLOPs 低于 E0，且 `mAP50-95` 不低于 E0 减 1 个百分点；否则报告仍如实写出，但不得称为成功轻量化。
 
 - [ ] **Step 6: 保存关键结果并提交**
+  - **实现人：A**
 
 复制最终使用的权重到 `weights/litesmall_best.pt`，仅提交结果表、图表、训练配置、摘要和小型对比图片，不提交训练数据：
 
@@ -2139,6 +2197,7 @@ git commit -m "docs: record VisDrone experiment results"
 - Produces: 满足课程提交要求的公开仓库、复现记录、Word/PDF 报告和最终压缩包
 
 - [ ] **Step 1: 按五个指定章节编写 README**
+  - **实现人：A**
 
 创建 `README.md`，必须使用以下五个主章节；内容只写已存在且已经验证的命令：
 
@@ -2169,6 +2228,7 @@ git commit -m "docs: record VisDrone experiment results"
 README 末尾补充“复现实验”“数据许可”“AI 使用说明”“第三方许可”。第三方 Ultralytics 依赖涉及 AGPL-3.0，公开仓库须保留对应许可说明；若未取得商业授权，仓库采用 AGPL-3.0 兼容方式发布。创建 `LICENSE` 时使用 AGPL-3.0 完整文本并保留 Ultralytics 归属说明。
 
 - [ ] **Step 2: 创建 B 的完整复现记录**
+  - **实现人：B**
 
 创建 `docs/reproducibility.md`：
 
@@ -2195,6 +2255,7 @@ README 末尾补充“复现实验”“数据许可”“AI 使用说明”“�
 B 在干净虚拟环境中按 README 执行，至少完整复现最终模型或 E0 一组；复现必须包含数据准备或校验、训练、测试集评估和结果对比。参数、GFLOPs、模型大小必须一致，`mAP50`、`mAP50-95` 必须在报告值 `±0.5` 个百分点内。B 将真实运行结果写入该文件，不复制 A 的结果冒充复现。
 
 - [ ] **Step 3: 入库课程模板并完成报告**
+  - **实现人：A**
 
 从课程渠道取得原始 `人工智能课程报告模板.docx`，校验扩展名和文件可打开后原样复制到 `docs/report/人工智能课程报告模板.docx`。报告在模板副本上填写，包含：
 
@@ -2210,6 +2271,7 @@ B 在干净虚拟环境中按 README 执行，至少完整复现最终模型或 
 完成 Word 后导出 PDF，分别保存到 `docs/report/`，核对 Word 与 PDF 图表、数值一致。
 
 - [ ] **Step 4: 更新 AI 使用记录**
+  - **实现人：A**
 
 在 `docs/ai-usage-log.md` 追加以下实际操作，不补造未发生的交互：
 
@@ -2223,6 +2285,7 @@ B 在干净虚拟环境中按 README 执行，至少完整复现最终模型或 
 真实界面截图放入 `docs/ai-usage/screenshots/`，文件名采用 `round-01-codex.png`、`round-02-workbuddy.png`。如果无法截图，第八章只能如实写文字提示词并说明无截图，不能伪造图片。
 
 - [ ] **Step 5: 运行仓库和隐私检查**
+  - **实现人：B**
 
 Run:
 
@@ -2241,12 +2304,14 @@ Expected:
 - `docs/ai-usage-log.md` 可按隐私说明保留必要的本机软件版本，但不含账号和密钥。
 
 - [ ] **Step 6: 发布公开仓库并验证 public**
+  - **实现人：A（发布）、B（未登录访问检查）**
 
 创建 GitHub/Gitee/GitLab 公开仓库并推送当前分支；不要把 VisDrone 数据提交到远端。将最终公开 URL 写入根目录 README 和报告正文。
 
 使用未登录或无权限的浏览器打开仓库 URL，确认页面可见、README 正常显示、结果图可查看、仓库不是私有状态。将 URL 和检查日期写入 `docs/reproducibility.md`。
 
 - [ ] **Step 7: 生成并核对提交压缩包**
+  - **实现人：A**
 
 按课程原始截图使用双横线命名：
 
@@ -2267,6 +2332,7 @@ Get-ChildItem "submission\$BaseName.zip"
 Expected: 压缩包名称符合当前课程原始要求，且压缩包内同时包含 `.docx` 和 `.pdf`。
 
 - [ ] **Step 8: 最终 Commit 与验收**
+  - **实现人：A（提交）、B（复现验收）**
 
 ```powershell
 git add README.md LICENSE docs/report docs/reproducibility.md docs/ai-usage-log.md docs/ai-usage/screenshots
