@@ -211,21 +211,21 @@ def test_parse_annotation_filters_ignored_and_clips_bbox():
             "90,90,20,20,1,4,0,0",
             "10,10,0,0,1,2,0,0",
             "10,10,5,5,1,11,0,0",
-            "10,10,10,10,1,2,0,0",
+            "30,30,10,10,1,2,0,0",
         ]
     )
     boxes, stats = parse_annotation(text, 100, 100)
     assert isinstance(stats, ConversionStats)
     assert stats.kept == 2
-    assert stats.skipped_ignored_category == 1
+    assert stats.skipped_ignored_category == 2
     assert stats.skipped_ignored_region == 1
     assert stats.skipped_invalid == 1
-    assert boxes[0].class_id == 1
-    assert boxes[1].class_id == 3
-    assert boxes[1].cx == pytest.approx(0.95)
-    assert boxes[1].cy == pytest.approx(0.95)
-    assert boxes[1].w == pytest.approx(0.10)
-    assert boxes[1].h == pytest.approx(0.10)
+    assert boxes[0].class_id == 3
+    assert boxes[0].cx == pytest.approx(0.95)
+    assert boxes[0].cy == pytest.approx(0.95)
+    assert boxes[0].w == pytest.approx(0.10)
+    assert boxes[0].h == pytest.approx(0.10)
+    assert boxes[1].class_id == 1
 ```
 
 - [ ] **Step 2: 运行测试确认失败**
