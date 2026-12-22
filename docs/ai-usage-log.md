@@ -44,6 +44,7 @@
 | 19 | 2026-12-15 | 执行方式调整 | 先选择内联执行，随后改为由 A 手动执行。 | 已读取 executing-plans 与 using-git-worktrees 方法并检查当前仍位于 `master`；在请求创建隔离 worktree 父目录时被用户中止，未创建目录、分支或 worktree，也未运行安装、代码或测试命令。随后按用户要求改为只提供逐步指导，由 A 在本机手动执行并反馈结果。 | 采用手动执行模式；Codex 不代为创建 worktree、安装环境或执行训练。 | `docs/ai-usage-log.md` |
 | 20 | 2026-12-15 | 手动执行排错 | A 在 PowerShell 中执行 `git switch -c codex/litesmall-yolo`，终端报错 `not a git repository`。 | 根据截图判断当前目录是 `C:\Users\洪新志`，不是项目仓库目录；指导 A 先用 `Set-Location -LiteralPath` 进入项目根目录，再查看分支状态并创建 `codex/litesmall-yolo` 分支。 | 待 A 切换正确目录后重新执行；未修改代码或环境。 | `docs/ai-usage-log.md` |
 | 21 | 2026-12-15 | 手动执行指导 | A 请求继续下一步。 | 指导 A 执行 Task 1 Step 1：下载并校验官方 Python 3.12.10 Windows 安装包，静默安装 Python，重新打开 PowerShell 后创建 `D:\AI\venvs\litesmall-yolo` 虚拟环境，并升级 pip/setuptools/wheel。未代为下载或安装。 | 待 A 手动执行并反馈版本输出；若下载、签名校验或安装失败则暂停后续步骤。 | `docs/ai-usage-log.md` |
+| 22 | 2026-12-15 | 环境安装确认 | A 贴出 Python 安装器截图并询问如何选择。 | 从窗口标题识别为 Python 3.15.0，而非计划固定的 3.12.10；建议取消该安装器，使用明确的 3.12.10 安装包，并在 GUI 安装时勾选 `Add python.exe to PATH`。未代操作或安装。 | 保持 Python 3.12 版本约束；待确认正确版本后再继续创建虚拟环境。 | `docs/ai-usage-log.md` |
 
 ## 关键决策摘要
 
