@@ -877,6 +877,7 @@ git commit -m "feat: add LiteBottleneck and C2f conversion"
 创建 `tests/test_model_builder.py`：
 
 ```python
+import pytest
 import torch
 from ultralytics.nn.modules import C2f
 
@@ -921,6 +922,8 @@ def test_final_variant_prefers_lightweight_candidate():
     }
     assert select_final_variant(rows) == "E3_16"
     assert select_final_variant({**rows, "E3_16": {"params": 2_100_000, "gflops": 8.8}}) == "E1"
+    with pytest.raises(ValueError):
+        select_final_variant({**rows, "E3_16": {"params": 2_100_000, "gflops": 0.0}})
 ```
 
 - [ ] **Step 2: 运行测试确认失败**
@@ -1081,10 +1084,15 @@ def model_stats(model: torch.nn.Module, imgsz: int = 640) -> dict[str, float]:
     params = sum(parameter.numel() for parameter in model.parameters())
     cpu_model = copy.deepcopy(model).float().eval()
     gflops = float(get_flops(cpu_model, imgsz=imgsz))
+    if params <= 0 or gflops <= 0:
+        raise RuntimeError("Model profiling failed: params and gflops must be positive")
     return {"params": float(params), "gflops": gflops}
 
 
 def select_final_variant(rows: dict[str, dict[str, float]]) -> str:
+    for key in ("E0", "E1", "E3_32", "E3_16"):
+        if rows[key]["params"] <= 0 or rows[key]["gflops"] <= 0:
+            raise ValueError(f"Invalid profiling metrics for {key}")
     baseline = rows["E0"]
     for candidate in ("E3_32", "E3_16", "E1"):
         if rows[candidate]["params"] < baseline["params"] and rows[candidate]["gflops"] < baseline["gflops"]:
