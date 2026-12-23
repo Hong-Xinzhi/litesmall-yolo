@@ -77,6 +77,8 @@
 | 52 | 2026-12-15 | 协作步骤归属确认 | A 结合截图询问创建 GitHub 仓库和推送是否由自己完成。 | 确认该步骤由 A 负责：提交协作文档、创建空仓库、把 A 的 `codex/litesmall-yolo` 分支推送到远端并邀请 B；B 从克隆远端分支开始执行 Task 3。该步骤属于协作准备，不计入 B 的 Task 3 任务。未代操作 GitHub。 | A 负责建库和首次推送，B 负责克隆后的 Task 3 分支与 PR。 | `docs/ai-usage-log.md` |
 | 53 | 2026-12-15 | GitHub 建库配置核对 | A 贴出 GitHub 新建仓库页面并询问是否可以创建。 | 确认公开、关闭 README、无 .gitignore、无许可证、SHA-1 默认设置均正确；仓库名当前含中文，页面提示会变成 `-yolo`，建议改为纯 ASCII 的 `litesmall-yolo` 后再创建。未代操作 GitHub。 | 仓库名改用 `litesmall-yolo`，其余配置保持不变。 | `docs/ai-usage-log.md` |
 | 54 | 2026-12-15 | 新终端目录排错 | A 在新开的 PowerShell 中执行 `git status`，再次报 `not a git repository`。 | 只读检查确认项目当前仍在 `codex/litesmall-yolo` 分支、最近提交为 `f605012`，有三份协作文档修改未提交，且尚未配置远端；指导 A 先 `Set-Location` 到项目目录，提交三份文档，再按 GitHub 实际仓库 URL 添加 remote 并推送。未代提交或推送。 | 待 A 在正确目录提交协作文档、添加远端并推送 `codex/litesmall-yolo`。 | `docs/ai-usage-log.md` |
+| 55 | 2026-12-15 | GitHub 推送认证排错 | A 贴出 `git push` 报 `Invalid username or token. Password authentication is not supported` 的截图。 | 确认分支和远端 URL 正确，失败原因是 GitHub 已禁用账号密码认证；只读检查发现本机装有 Git Credential Manager 2.9.1，指导 A 运行 `git credential-manager github login` 完成浏览器认证后重试推送，并给出 PAT 作为备选；提醒不得把密码或 token 发到对话或提交到仓库。未代认证。 | 待 A 完成 GCM 登录并重试 `git push -u origin codex/litesmall-yolo`。 | `docs/ai-usage-log.md` |
+| 56 | 2026-12-15 | 远端推送完成 | A 贴出 Git Credential Manager 登录成功、`codex/litesmall-yolo` 推送并建立远端跟踪的截图。 | 只读确认 `origin` 指向 `https://github.com/Hong-Xinzhi/litesmall-yolo.git`，远端分支已建立；本地仅有 `docs/ai-usage-log.md` 的后续记录未提交。下一步指导 A 提交并推送该记录、邀请 B 为协作者，再让 B 在自己的电脑克隆并新建 `task3-visdrone-dataset` 分支。未代提交、邀请或克隆。 | 先同步 AI 记录，再进入 B 的独立电脑协作流程。 | `docs/ai-usage-log.md` |
 
 ## 关键决策摘要
 
