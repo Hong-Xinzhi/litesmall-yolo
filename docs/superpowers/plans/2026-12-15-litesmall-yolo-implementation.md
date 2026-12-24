@@ -1175,9 +1175,11 @@ git commit -m "feat: add E0-E3 models and lightweight preflight"
 **Interfaces:**
 - Consumes: `build_model`, `load_matching_weights`, `model_stats`
 - Produces:
-  - `make_yolo(variant: str, weights: Path, p2_channels: int = 32) -> tuple[YOLO, dict[str, int]]`
+  - `LiteDetectionTrainer(custom_model, overrides=None)`
+  - `train_variant(variant: str, weights: Path, cfg: dict, p2_channels: int = 32) -> Path`
   - `write_training_summary(save_dir: Path, metrics, metadata: dict) -> Path`
   - `build_evaluation_payload(metrics) -> dict`
+  - `_resolve_device(device: str) -> torch.device`
   - `measure_fps(model, imgsz: int, device: str, warmup: int, iterations: int, allow_cpu: bool) -> dict`
 
 - [ ] **Step 1: 写失败测试**
@@ -1192,7 +1194,7 @@ from types import SimpleNamespace
 import torch
 from torch import nn
 
-from src.benchmark import measure_fps
+from src.benchmark import _resolve_device, measure_fps
 from src.evaluate import build_evaluation_payload
 from src.train import write_training_summary
 
@@ -1222,6 +1224,11 @@ def test_measure_fps_runs_on_cpu_with_dummy_model():
     model = nn.Conv2d(3, 4, kernel_size=3, padding=1)
     result = measure_fps(model, imgsz=32, device="cpu", warmup=1, iterations=2, allow_cpu=True)
     assert result["fps_mean"] > 0
+
+
+def test_resolve_device_accepts_gpu_index():
+    assert _resolve_device("0") == torch.device("cuda:0")
+    assert _resolve_device("cpu") == torch.device("cpu")
 ```
 
 - [ ] **Step 2: 运行测试确认失败**
@@ -1264,18 +1271,16 @@ from pathlib import Path
 
 import yaml
 from ultralytics import YOLO
+from ultralytics.models.yolo.detect import DetectionTrainer
 
 from src.models.build import build_model, load_matching_weights
 
 
-def make_yolo(variant: str, weights: Path, p2_channels: int = 32):
-    if not weights.exists():
-        raise FileNotFoundError(f"Pretrained weights not found: {weights}")
-    if variant == "E0":
-        return YOLO(str(weights)), {"matched": -1, "skipped": 0}
-    model = build_model(variant, p2_channels=p2_channels)
-    matched, skipped = load_matching_weights(model, weights)
-    return YOLO(model=model), {"matched": matched, "skipped": skipped}
+class LiteDetectionTrainer(DetectionTrainer):
+    def __init__(self, custom_model, overrides=None):
+        self._custom_model = custom_model
+        super().__init__(overrides=overrides)
+        self.model = self._custom_model
 
 
 def write_training_summary(save_dir: Path, metrics, metadata: dict) -> Path:
@@ -1286,6 +1291,31 @@ def write_training_summary(save_dir: Path, metrics, metadata: dict) -> Path:
     path = Path(save_dir) / "training_summary.json"
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
     return path
+
+
+def train_variant(variant: str, weights: Path, cfg: dict, p2_channels: int = 32) -> Path:
+    if not weights.exists():
+        raise FileNotFoundError(f"Pretrained weights not found: {weights}")
+    overrides = {**cfg, "model": str(weights), "mode": "train", "exist_ok": True}
+    if variant == "E0":
+        yolo = YOLO(str(weights))
+        metrics = yolo.train(**overrides)
+        trainer = yolo.trainer
+        load_info = {"matched": -1, "skipped": 0}
+    else:
+        model = build_model(variant, p2_channels=p2_channels)
+        matched, skipped = load_matching_weights(model, weights)
+        trainer = LiteDetectionTrainer(model, overrides=overrides)
+        trainer.train()
+        metrics = trainer.validator.metrics
+        load_info = {"matched": matched, "skipped": skipped}
+    save_dir = Path(trainer.save_dir)
+    write_training_summary(
+        save_dir,
+        metrics,
+        {"variant": variant, "p2_channels": p2_channels if variant in {"E2", "E3"} else None, **load_info},
+    )
+    return save_dir
 
 
 def main():
@@ -1309,14 +1339,8 @@ def main():
             cfg[key] = value
     project = Path(cfg.pop("project"))
     name = args.name or args.exp
-    yolo, load_info = make_yolo(args.exp, args.weights, args.p2_channels)
-    metrics = yolo.train(data=str(args.data), name=name, project=str(project), exist_ok=True, **cfg)
-    save_dir = Path(yolo.trainer.save_dir)
-    write_training_summary(
-        save_dir,
-        metrics,
-        {"variant": args.exp, "p2_channels": args.p2_channels if args.exp in {"E2", "E3"} else None, **load_info},
-    )
+    cfg.update({"data": str(args.data), "name": name, "project": str(project)})
+    save_dir = train_variant(args.exp, args.weights, cfg, p2_channels=args.p2_channels)
     print(save_dir)
 
 
@@ -1369,7 +1393,7 @@ def main():
         exist_ok=True,
         verbose=False,
     )
-    save_dir = Path(yolo.validator.save_dir)
+    save_dir = Path(args.project) / args.name
     save_dir.mkdir(parents=True, exist_ok=True)
     (save_dir / "metrics.json").write_text(
         json.dumps(build_evaluation_payload(metrics), indent=2, ensure_ascii=False),
@@ -1407,8 +1431,12 @@ def load_checkpoint_model(weights: Path) -> torch.nn.Module:
     return model
 
 
+def _resolve_device(device: str) -> torch.device:
+    return torch.device(f"cuda:{device}" if str(device).isdigit() else str(device))
+
+
 def measure_fps(model, imgsz: int, device: str, warmup: int, iterations: int, allow_cpu: bool) -> dict:
-    resolved = torch.device(device)
+    resolved = _resolve_device(device)
     if resolved.type == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA is not available")
     if resolved.type == "cpu" and not allow_cpu:
