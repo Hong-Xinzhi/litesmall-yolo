@@ -1571,7 +1571,9 @@ class FakePredictor:
 
 def test_inference_writes_zero_counts_and_summary(tmp_path: Path):
     image = tmp_path / "sample.jpg"
-    cv2.imwrite(str(image), np.zeros((16, 16, 3), dtype=np.uint8))
+    ok, encoded = cv2.imencode(".jpg", np.zeros((16, 16, 3), dtype=np.uint8))
+    assert ok
+    image.write_bytes(encoded.tobytes())
     output = tmp_path / "out"
     result = run_inference(image, output, FakePredictor([FakeResult([])]), ["pedestrian", "car"])
     assert (output / "images" / "sample.jpg").exists()
@@ -1648,7 +1650,15 @@ def _count_rows(source: str, frame: int, classes: list[int], class_names: list[s
         if 0 <= class_id < len(class_names):
             counts[class_names[class_id]] += 1
     rows = [{"source": source, "frame": frame, "class_name": name, "count": counts[name]} for name in class_names]
-    return rows, len(classes)
+    return rows, sum(counts.values())
+
+
+def _write_image(path: Path, image) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    ok, encoded = cv2.imencode(path.suffix.lower(), image)
+    if not ok:
+        raise RuntimeError(f"Cannot encode output image: {path}")
+    path.write_bytes(encoded.tobytes())
 
 
 def _write_video(predictor, source: Path, target: Path, class_names: list[str]):
@@ -1697,7 +1707,6 @@ def run_inference(source: Path, output_dir: Path, predictor, class_names: list[s
             raise ValueError(f"No supported images in {source}")
         source_type = "directory"
         image_target = output_dir / "images"
-        image_target.mkdir(exist_ok=True)
         for image_path in images:
             results = list(predictor.stream(image_path))
             if len(results) != 1:
@@ -1708,7 +1717,7 @@ def run_inference(source: Path, output_dir: Path, predictor, class_names: list[s
             detections += count
             frames += 1
             files_processed += 1
-            cv2.imwrite(str(image_target / image_path.name), results[0].plot())
+            _write_image(image_target / image_path.name, results[0].plot())
     elif source.suffix.lower() in IMAGE_SUFFIXES:
         source_type = "image"
         results = list(predictor.stream(source))
@@ -1720,9 +1729,7 @@ def run_inference(source: Path, output_dir: Path, predictor, class_names: list[s
         detections += count
         frames = 1
         files_processed = 1
-        target = output_dir / "images" / source.name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        cv2.imwrite(str(target), results[0].plot())
+        _write_image(output_dir / "images" / source.name, results[0].plot())
     elif source.suffix.lower() in VIDEO_SUFFIXES:
         source_type = "video"
         target = output_dir / "videos" / f"{source.stem}.mp4"
@@ -1789,13 +1796,13 @@ Expected: `2 passed`。
 ```python
 def test_video_inference_writes_video_and_frame_counts(tmp_path: Path):
     source = tmp_path / "clip.avi"
-    writer = cv2.VideoWriter(str(source), cv2.VideoWriter_fourcc(*"MJPG"), 5.0, (16, 16))
+    writer = cv2.VideoWriter(str(source), cv2.VideoWriter_fourcc(*"MJPG"), 5.0, (64, 64))
     assert writer.isOpened()
     for _ in range(2):
-        writer.write(np.zeros((16, 16, 3), dtype=np.uint8))
+        writer.write(np.zeros((64, 64, 3), dtype=np.uint8))
     writer.release()
     output = tmp_path / "video-out"
-    fake = FakePredictor([FakeResult([0]), FakeResult([0, 1])])
+    fake = FakePredictor([FakeResult([0], shape=(64, 64, 3)), FakeResult([0, 1], shape=(64, 64, 3))])
     result = run_inference(source, output, fake, ["pedestrian", "car"])
     assert result["frames_processed"] == 2
     assert result["total_detections"] == 3
