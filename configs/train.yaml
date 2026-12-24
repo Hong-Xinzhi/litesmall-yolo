@@ -1,0 +1,11 @@
+imgsz: 640
+epochs: 50
+patience: 15
+seed: 42
+batch: 8
+workers: 2
+device: 0
+amp: true
+deterministic: true
+optimizer: auto
+project: runs/experiments
