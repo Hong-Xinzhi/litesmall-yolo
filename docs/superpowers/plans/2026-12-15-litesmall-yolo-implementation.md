@@ -72,7 +72,7 @@ $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 ```powershell
 $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
 & $Py -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
-& $Py -m pip install ultralytics pytest PyYAML pandas matplotlib Pillow thop
+& $Py -m pip install ultralytics pytest PyYAML pandas matplotlib Pillow ultralytics-thop
 & $Py -c "import torch; assert torch.cuda.is_available(); x=torch.ones(2,2,device='cuda'); print(torch.__version__, torch.version.cuda, (x @ x).sum().item(), torch.cuda.get_device_name(0))"
 ```
 
@@ -155,7 +155,7 @@ Expected: `1 passed`。
 
 ```powershell
 $Py = 'D:\AI\venvs\litesmall-yolo\Scripts\python.exe'
-& $Py -c "import importlib.metadata as m; names=['torch','torchvision','ultralytics','pytest','PyYAML','pandas','matplotlib','thop','Pillow','numpy']; print('\n'.join(f'{n}=={m.version(n)}' for n in names))"
+& $Py -c "import importlib.metadata as m; names=['torch','torchvision','ultralytics','pytest','PyYAML','pandas','matplotlib','ultralytics-thop','Pillow','numpy']; print('\n'.join(f'{n}=={m.version(n)}' for n in names))"
 ```
 
 将输出结果原样写入 `requirements.txt`，不要保留范围版本。
