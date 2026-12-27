@@ -73,7 +73,7 @@ def main():
         value = getattr(args, key)
         if value is not None:
             cfg[key] = value
-    project = Path(cfg.pop("project"))
+    project = Path(cfg.pop("project")).resolve()
     name = args.name or args.exp
     cfg.update({"data": str(args.data), "name": name, "project": str(project)})
     save_dir = train_variant(args.exp, args.weights, cfg, p2_channels=args.p2_channels)

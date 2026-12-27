@@ -37,7 +37,7 @@ def build_variant_commands(
     warmup: int,
     iterations: int,
 ) -> dict[str, list[str]]:
-    exp_root = Path(root) / variant
+    exp_root = Path(root).resolve() / variant
     best = exp_root / "train" / "weights" / "best.pt"
     train = [
         sys.executable,

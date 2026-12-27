@@ -25,6 +25,7 @@ def main():
     parser.add_argument("--project", type=Path, default=Path("runs/experiments"))
     parser.add_argument("--name", required=True)
     args = parser.parse_args()
+    project = Path(args.project).resolve()
     yolo = YOLO(str(args.weights))
     metrics = yolo.val(
         data=str(args.data),
@@ -32,12 +33,12 @@ def main():
         imgsz=args.imgsz,
         batch=args.batch,
         workers=args.workers,
-        project=str(args.project),
+        project=str(project),
         name=args.name,
         exist_ok=True,
         verbose=False,
     )
-    save_dir = Path(args.project) / args.name
+    save_dir = project / args.name
     save_dir.mkdir(parents=True, exist_ok=True)
     (save_dir / "metrics.json").write_text(
         json.dumps(build_evaluation_payload(metrics), indent=2, ensure_ascii=False),
