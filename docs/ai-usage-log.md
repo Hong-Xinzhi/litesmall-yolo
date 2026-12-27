@@ -15,7 +15,7 @@
 | 工具名称 | 首次登记 | 已知用途 | 模型或版本 | 待补充材料 |
 |---|---|---|---|---|
 | Codex 桌面助手 | 2026-12-15 | 需求澄清、方案设计、设计评审整理，以及后续代码/调试/文档辅助 | 会话声明基于 GPT-5 | 后续保存实际交互截图到 `docs/ai-usage/screenshots/` |
-| WorkBuddy | 2026-12-15 | 对当前设计方案提出 11 条评审建议，由 A 粘贴到当前会话 | 具体模型/版本待 A 补充 | 保存原始提示词、回复内容和实际界面截图；在第八章中与 Codex 分开说明 |
+| WorkBuddy | 2026-12-15 | A 粘贴的设计评审建议；B 用于 Task 3 数据准备代码、测试和 PR 交付 | 具体模型/版本待 A、B 补充 | A、B 分别保存原始提示词、回复内容和实际界面截图；在第八章中与 Codex 分开说明 |
 
 如果后续实际使用 ChatGPT、豆包、文心一言、Claude 或其他大模型，也必须在此表登记，不得只记录 Codex 或 WorkBuddy。
 
@@ -96,6 +96,12 @@
 | 71 | 2026-12-15 | Windows 中文路径写入排错 | A 贴出推理测试在 `run_inference` 报 `FileNotFoundError` 的截图。 | 分析确认临时路径包含中文用户名 `洪新志`，OpenCV `cv2.imwrite` 在 Windows 上不能可靠写入非 ASCII 路径，导致测试夹具未创建源图；这是环境边界问题，不是假预测器逻辑问题。将测试夹具和实现中的图片输出都改为 `cv2.imencode` 后在 Python 内写字节，并同步计划。未代写文件。 | 覆盖测试和 `src/predict.py` 后重跑，预期 `2 passed`；后续视频测试也需验证中文路径兼容性。 | `docs/superpowers/plans/2026-12-15-litesmall-yolo-implementation.md`, `docs/ai-usage-log.md` |
 | 72 | 2026-12-15 | 推理前两项测试通过 | A 反馈测试通过。 | 确认图片零检测计数、缺失输入异常两个测试通过；进入 Task 7 Step 5，为测试增加 64×64 视频冒烟，验证两帧计数总和为 3 并生成输出视频。未代写测试。 | 待 A 返回视频测试后的 pytest 输出；预期 `3 passed`。 | `docs/ai-usage-log.md` |
 | 73 | 2026-12-15 | Task 7 测试通过 | A 反馈视频冒烟测试通过。 | 确认图片零检测计数、缺失输入异常和两帧视频计数/输出文件共 3 个测试通过；只读检查工作区有两份文档修改和 Task 7 新文件。下一步指导 A 运行全量测试、提交 Task 7、单独提交计划与 AI 记录并推送。未代执行或提交。 | 进入 Task 7 Step 6；等待 A 返回全量测试和推送结果。 | `docs/ai-usage-log.md` |
+| 74 | 2026-12-15 | B 任务交接说明 | A 要求整理 B 的任务以便转交。 | 汇总 B 的 40% 职责和独立电脑协作流程：立即执行 Task 3（按序列划分、数据准备与校验），随后完成 Task 8 中结果汇总和绘图部分；后续负责数据下载/校验、Task 10 干净环境完整复现、公开仓库检查、文献与报告校对。明确 B 使用自己的分支、Git 身份和 PR，不从 A 本机代做。未代 B 执行任务。 | B 按说明克隆仓库并从 Task 3 开始；A 后续审查 PR。 | `docs/ai-usage-log.md` |
+| 75 | 2026-12-15 | 生成 B 独立任务文档 | A 询问是否可以只把 Markdown 发给 B。 | 创建 `docs/b-tasks.md`，仅包含 B 的仓库地址、分支与 Git 身份、Task 3、Task 8 B 部分、数据校验、最终复现、文献校对和 40% 职责表；详细实现代码继续引用仓库实施计划，避免在交接信息中重复粘贴大段代码。未代 B 执行任务。 | 可直接把 `docs/b-tasks.md` 文件发给 B，B 克隆仓库后按文件与实施计划执行。 | `docs/b-tasks.md`, `docs/ai-usage-log.md` |
+| 76 | 2026-12-24 | B 的 Task 3 交付 | B 通过 WorkBuddy 完成 Task 3 并反馈 PR 已发起。 | 从 B 的截图和提交记录确认：GitHub 身份 `skyfire06`，Fork 分支 `task3-visdrone-dataset`，基线 `ee3e5b0`，提交 `a062727`，变更仅含 `src/data/prepare_dataset.py`、`src/data/validate_dataset.py`、`tests/test_dataset_preparation.py`。B 使用了 WorkBuddy 辅助交付，具体提示词、模型版本和界面截图仍待 B 补充。 | PR 等待 A 审查；WorkBuddy 已登记为项目实际使用工具。 | `docs/ai-usage-log.md` |
+| 77 | 2026-12-24 | Task 3 PR 审查 | A 反馈 B 的 Task 3 已完成，需要审查。 | 拉取 B 的 Fork 分支到本地只读审查引用 `b/task3`；检查提交作者、基线、3 个变更文件、完整源码、测试文件和 whitespace；把 B 的提交导出到临时目录，在隔离目录运行 Task 3 测试和全量测试，结果 `16 passed`，`git diff --check` 通过。未发现阻塞合并的问题，建议保留 B 的提交作者并合并 PR。 | PR 可合并；合并后 A 同步本地分支，再让 B 继续 Task 8；B 使用 WorkBuddy 的细节需按课程第八章如实补充。 | `docs/ai-usage-log.md` |
+| 78 | 2026-12-24 | 提交邮箱公开确认 | A 确认接受公开 B 当前提交使用的学校邮箱。 | 记录 A 的决定：无需让 B 修改提交邮箱、重写提交或强制推送任务分支，可按当前 `a062727` 保留作者信息合并 PR。未代合并。 | 在 GitHub 使用 Create a merge commit 合并 Task 3 PR，保留 B 的原始提交。 | `docs/ai-usage-log.md` |
+| 79 | 2026-12-24 | Task 3 PR 已合并 | A 在 GitHub 使用 Create a merge commit 合并 PR #1。 | 记录 B 的 Task 3 已进入 `codex/litesmall-yolo` 主开发分支；下一步 A 提交并推送本地 AI 记录与 B 任务文档，再同步远端合并提交；B 同步上游最新代码后开始 Task 8。未代执行本地同步或通知 B。 | A 本地同步并推送文档；B 开始 Task 8。 | `docs/ai-usage-log.md`, `docs/b-tasks.md` |
 
 ## 关键决策摘要
 
