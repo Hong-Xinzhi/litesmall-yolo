@@ -43,7 +43,10 @@ Get-FileHash '<val.zip的实际路径>' -Algorithm SHA256
 
 ## 5. `yolov8n.pt` 官方下载方式与 SHA256
 
-Ultralytics 官方发布页：<https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt>
+Ultralytics 官方发布页（v8.3.0 与 v8.4.0 资产具有相同 SHA256）：
+
+- <https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt>
+- <https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n.pt>
 
 | 文件名 | 大小（字节） | SHA256 |
 |---|---:|---|
@@ -57,20 +60,29 @@ Get-FileHash '<yolov8n.pt的实际路径>' -Algorithm SHA256
 
 ## 6. 解压后的目录结构
 
-将两个官方压缩包解压到 `data/raw/`（压缩包自带顶层目录）：
+将两个官方压缩包和权重放在 `data/visdrone_raw/`，`weights/yolov8n.pt` 放在 `weights/`。压缩包自带顶层目录时直接解压，使结构如下：
 
 ```text
 data/
 ├─ README.md
-├─ raw/
+├─ visdrone_raw/                       # 已忽略，不提交 Git
 │  ├─ VisDrone2019-DET-train/
 │  │  ├─ images/
 │  │  └─ annotations/
-│  └─ VisDrone2019-DET-val/
-│     ├─ images/
-│     └─ annotations/
-├─ visdrone_raw/       # 原始压缩包与权重存放处，不提交 Git
-└─ visdrone_yolo/      # 转换后的 YOLO 数据集，不提交 Git
+│  ├─ VisDrone2019-DET-val/
+│  │  ├─ images/
+│  │  └─ annotations/
+│  ├─ VisDrone2019-DET-train.zip
+│  └─ VisDrone2019-DET-val.zip
+└─ visdrone_yolo/                      # 已忽略，不提交 Git
+   └─ seed42_4000/
+      ├─ images/
+      ├─ labels/
+      ├─ dataset.yaml
+      └─ split_manifest.csv
+
+weights/
+└─ yolov8n.pt                         # 已忽略，不提交 Git
 ```
 
 原始数量核对：`VisDrone2019-DET-train` 6,471 张图片 / 6,471 个标注；`VisDrone2019-DET-val` 548 张图片 / 548 个标注。
@@ -81,8 +93,8 @@ data/
 
 ```powershell
 python -m src.data.prepare_dataset `
-  --raw-train 'data/raw/VisDrone2019-DET-train' `
-  --raw-val 'data/raw/VisDrone2019-DET-val' `
+  --raw-train 'data/visdrone_raw/VisDrone2019-DET-train' `
+  --raw-val 'data/visdrone_raw/VisDrone2019-DET-val' `
   --output 'data/visdrone_yolo/seed42_4000' `
   --seed 42 `
   --target-total 4000 `
