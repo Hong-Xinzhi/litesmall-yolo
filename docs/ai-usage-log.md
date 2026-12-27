@@ -15,9 +15,53 @@
 | 工具名称 | 首次登记 | 已知用途 | 模型或版本 | 待补充材料 |
 |---|---|---|---|---|
 | Codex 桌面助手 | 2026-12-15 | 需求澄清、方案设计、设计评审整理，以及后续代码/调试/文档辅助 | 会话声明基于 GPT-5 | 后续保存实际交互截图到 `docs/ai-usage/screenshots/` |
-| WorkBuddy | 2026-12-15 | A 粘贴的设计评审建议；B 用于 Task 3 数据准备代码、测试和 PR 交付 | 具体模型/版本待 A、B 补充 | A、B 分别保存原始提示词、回复内容和实际界面截图；在第八章中与 Codex 分开说明 |
+| WorkBuddy | 2026-12-15 | A 粘贴的设计评审建议；B 用于 Task 3、Task 8 的代码/测试生成、测试执行和 commit/PR 操作 | Tencent Hunyuan Hy，快速模式 | B 需保存真实界面截图；原始提示词为 `b-tasks(1).md` +「请继续执行任务」、`b-next-tasks.md`；不要记录 PAT 明文 |
 
 如果后续实际使用 ChatGPT、豆包、文心一言、Claude 或其他大模型，也必须在此表登记，不得只记录 Codex 或 WorkBuddy。
+
+## B 使用 WorkBuddy 的事实（供报告第八章）
+
+以下事实由 B 提供，按报告第八章四项归类：
+
+### ① 工具与模型
+
+- 工具：WorkBuddy
+- 模型：Tencent Hunyuan Hy
+- 模式：快速模式
+
+### ② 环节、用途与原始提示词
+
+- B 将 `b-tasks(1).md` 和「请继续执行任务」交给 WorkBuddy，完成 Task 3 的代码、测试、commit 和 PR 操作。
+- B 将 `b-next-tasks.md` 交给 WorkBuddy，完成 Task 8 的代码、测试、commit 和 PR 操作。
+- Task 3 与 Task 8 共 6 个代码/测试文件由 WorkBuddy 按仓库实施计划生成：
+  - Task 3：`tests/test_dataset_preparation.py`、`src/data/prepare_dataset.py`、`src/data/validate_dataset.py`
+  - Task 8：`tests/test_results_pipeline.py`、`src/aggregate_results.py`、`src/plot_results.py`
+- 测试执行、commit 内容与 PR 内容由 WorkBuddy 生成并执行。
+- B 负责提供 GitHub 身份、访问 Token 和协作决策。
+- 具体 PAT 明文不写入日志、报告或仓库；建议任务完成后撤销或轮换。
+
+### ③ 辅助占比与作用
+
+- 在 Task 3 和 Task 8 的代码实现、测试文件、提交和 PR 操作环节，主要工作由 WorkBuddy 生成并执行。
+- B 提供 GitHub 身份、Token 和协作决策，负责推动 AI 完成分支、提交与 PR 流程。
+- 最终报告中的“大模型辅助占比”必须结合 A、B 的全部任务和项目整体工作量估算，不能把 Task 3/8 写成 B 独立手写，也不能在未统计前编造固定百分比。
+
+### ④ 优势与遇到的问题
+
+WorkBuddy 的优势：
+
+- 能依据仓库计划和交接 Markdown 连续生成代码、测试；
+- 能运行测试并生成规范 commit 与 PR；
+- 能根据错误反馈调整实现。
+
+遇到的问题与修正：
+
+1. B 本机代理拦截 `github.com` 的 Git smart HTTP，返回 502；改用 codeload 归档下载和 GitHub API 完成同步与 PR 操作。
+2. B 的 GitHub 账号对 `Hong-Xinzhi/litesmall-yolo` 没有协作者写权限；改为先 Fork，再从 Fork 发起 PR。
+3. B 初次误把账号密码当作 Token；随后被引导获取 GitHub Personal Access Token 完成认证。
+4. B 本机为 Python 3.13.12，与项目计划固定的 Python 3.12 不同；复现阶段必须按 README 和 `requirements.txt` 建立一致的 Python 3.12 环境。
+
+真实 WorkBuddy 界面截图仍需 B 保存到 `docs/ai-usage/screenshots/`；文字记录不代替实际截图。
 
 ## 交互记录
 
@@ -102,6 +146,11 @@
 | 77 | 2026-12-24 | Task 3 PR 审查 | A 反馈 B 的 Task 3 已完成，需要审查。 | 拉取 B 的 Fork 分支到本地只读审查引用 `b/task3`；检查提交作者、基线、3 个变更文件、完整源码、测试文件和 whitespace；把 B 的提交导出到临时目录，在隔离目录运行 Task 3 测试和全量测试，结果 `16 passed`，`git diff --check` 通过。未发现阻塞合并的问题，建议保留 B 的提交作者并合并 PR。 | PR 可合并；合并后 A 同步本地分支，再让 B 继续 Task 8；B 使用 WorkBuddy 的细节需按课程第八章如实补充。 | `docs/ai-usage-log.md` |
 | 78 | 2026-12-24 | 提交邮箱公开确认 | A 确认接受公开 B 当前提交使用的学校邮箱。 | 记录 A 的决定：无需让 B 修改提交邮箱、重写提交或强制推送任务分支，可按当前 `a062727` 保留作者信息合并 PR。未代合并。 | 在 GitHub 使用 Create a merge commit 合并 Task 3 PR，保留 B 的原始提交。 | `docs/ai-usage-log.md` |
 | 79 | 2026-12-24 | Task 3 PR 已合并 | A 在 GitHub 使用 Create a merge commit 合并 PR #1。 | 记录 B 的 Task 3 已进入 `codex/litesmall-yolo` 主开发分支；下一步 A 提交并推送本地 AI 记录与 B 任务文档，再同步远端合并提交；B 同步上游最新代码后开始 Task 8。未代执行本地同步或通知 B。 | A 本地同步并推送文档；B 开始 Task 8。 | `docs/ai-usage-log.md`, `docs/b-tasks.md` |
+| 80 | 2026-12-24 | 生成 B 后续操作文档 | A 要求把 B 接下来的操作改成一个 Markdown 文件。 | 创建 `docs/b-next-tasks.md`，聚焦 Task 3 合并后的下一步：Fork 同步与 Task 8 分支、Task 8 B 部分实现和 PR、数据下载校验、最终完整复现、文献校对、WorkBuddy 使用记录补充和协作要求。未代 B 执行任务。 | 可直接把 `docs/b-next-tasks.md` 发给 B。 | `docs/b-next-tasks.md`, `docs/ai-usage-log.md` |
+| 81 | 2026-12-24 | 已完成任务代码讲解 | A 要求以代码加文字讲解目前完成的任务。 | 只读检查当前仓库文件、函数位置、配置和 Git 历史；梳理 Task 1–7 的目的、关键代码、输入输出、测试和模块关系，说明 Task 3 已合并、全量测试 16 passed，以及尚未进行真实数据训练和实验。未修改代码。 | 讲解作为 A 理解和后续报告、答辩的材料。 | `docs/ai-usage-log.md` |
+| 82 | 2026-12-24 | B 的 WorkBuddy 使用补充 | B 提供 WorkBuddy 使用事实，要求整理进报告第八章材料。 | 登记 B 使用 WorkBuddy（Tencent Hunyuan Hy，快速模式）及原始提示词；记录 Task 3 与 Task 8 共 6 个代码/测试文件、测试、commit 和 PR 内容由 AI 生成并执行，B 提供 GitHub 身份、Token 与协作决策；记录代理 502、非协作者 Fork、密码误作 Token、Python 3.13.12 与 3.12 不一致四个问题及修正。未把 AI 生成内容写成独立完成。 | B 的 WorkBuddy 使用事实进入报告第八章台账；仍需 B 补充真实界面截图和最终辅助占比。 | `docs/ai-usage-log.md` |
+| 83 | 2026-12-27 | B 的 Task 8 交付 | B 反馈 Task 8 已完成并通过 WorkBuddy 发起 PR。 | 从 B 的 Fork 分支确认提交 `69e1549`，基线 `90e10f5`，作者 `skyfire06`，只新增 `src/aggregate_results.py`、`src/plot_results.py`、`tests/test_results_pipeline.py`；Task 8 的代码、测试、commit 与 PR 内容由 WorkBuddy 按交接文档和执行计划生成，B 提供身份、Token 与协作决策。 | Task 8 PR 等待 A 审查；B 部分不等于整个 Task 8 已完成，`src/run_experiments.py` 仍由 A 负责。 | `docs/ai-usage-log.md` |
+| 84 | 2026-12-27 | Task 8 PR 审查 | A 反馈 B 的 Task 8 已完成。 | 拉取 B 的 Fork 分支到本地只读审查引用 `b/task8`；检查提交作者、基线、3 个变更文件、完整源码、测试及 whitespace，确认未修改 A 负责的 `src/run_experiments.py`；在隔离目录运行 Task 8 测试得到 `1 passed`，全量测试得到 `17 passed`，`git diff --check` 通过。未发现阻塞合并的问题。 | PR 可合并；合并后 A 仍需实现 `src/run_experiments.py` 并完成 Task 8 编排部分，再进入真实数据和训练。 | `docs/ai-usage-log.md` |
 
 ## 关键决策摘要
 
@@ -131,11 +180,12 @@
 
 ## 当前状态
 
-- 尚未下载 VisDrone 数据集。
-- 尚未安装 Python、PyTorch、Ultralytics 或项目依赖。
-- 尚未编写模型、数据转换、训练、推理和可视化代码。
-- 尚未开展训练或得到任何实验指标。
+- A 已完成 Task 1、Task 2、Task 4、Task 5、Task 6、Task 7，并已提交和推送到 `codex/litesmall-yolo`。
+- B 的 Task 3 已通过 PR #1 合并，原始提交为 `a062727`；审查隔离测试与全量测试为 `16 passed`。
+- B 已报告通过 WorkBuddy 完成 Task 8 的 3 个代码/测试文件并提交 PR，但 A 尚未在本地或合并记录中审查该 PR。
+- 项目尚未下载 VisDrone 数据集与 `yolov8n.pt`，尚未启动真实训练，也没有实验结果、权重或最终报告数据。
 - 尚未收到并入库 `人工智能课程报告模板.docx` 原文件。
-- 尚未建立公开代码仓库 URL，也尚未完成未登录状态的 public 访问检查。
-- 尚未保存 Codex 和 WorkBuddy 的真实交互截图文件；当前只有文字交互记录与 A 粘贴的 WorkBuddy 建议。
-- 上述设计决策来自当前对话，实际贡献比例、训练结果和报告表述必须由最终 Git 提交、实验日志及组员核实后填写。
+- 公开仓库已建立：`https://github.com/Hong-Xinzhi/litesmall-yolo`；最终 public 提交检查仍需在完成所有文件后重做。
+- 尚未保存 Codex 和 WorkBuddy 的真实交互截图文件；当前有文字记录，仍需组员补充实际截图。
+- 本地仍有 `docs/ai-usage-log.md` 和 `docs/b-next-tasks.md` 的文档变更待提交。
+- 实际贡献比例、训练结果和报告表述必须由最终 Git 提交、实验日志及组员核实后填写。
