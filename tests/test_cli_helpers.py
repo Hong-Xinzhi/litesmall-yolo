@@ -39,3 +39,8 @@ def test_measure_fps_runs_on_cpu_with_dummy_model():
 def test_resolve_device_accepts_gpu_index():
     assert _resolve_device("0") == torch.device("cuda:0")
     assert _resolve_device("cpu") == torch.device("cpu")
+
+def test_measure_fps_converts_half_model_to_float():
+    model = nn.Conv2d(3, 4, kernel_size=3, padding=1).half()
+    result = measure_fps(model, imgsz=32, device="cpu", warmup=1, iterations=1, allow_cpu=True)
+    assert result["fps_mean"] > 0

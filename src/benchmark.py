@@ -27,7 +27,7 @@ def measure_fps(model, imgsz: int, device: str, warmup: int, iterations: int, al
         raise RuntimeError("CUDA is not available")
     if resolved.type == "cpu" and not allow_cpu:
         raise ValueError("CPU benchmarking requires --allow-cpu")
-    model = model.to(resolved).eval()
+    model = model.float().to(resolved).eval()
     dummy = torch.randn(1, 3, imgsz, imgsz, device=resolved)
     elapsed = []
     with torch.inference_mode():
