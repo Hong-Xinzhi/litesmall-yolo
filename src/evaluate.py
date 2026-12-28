@@ -36,6 +36,7 @@ def main():
         project=str(project),
         name=args.name,
         exist_ok=True,
+        max_det=500,
         verbose=False,
     )
     save_dir = project / args.name

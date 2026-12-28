@@ -3,6 +3,7 @@ epochs: 50
 patience: 15
 seed: 42
 batch: 8
+max_det: 500
 workers: 2
 device: 0
 amp: true

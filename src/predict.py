@@ -23,6 +23,7 @@ class YOLOPredictor:
             source=str(path),
             conf=self.conf,
             iou=self.iou,
+            max_det=500,
             save=False,
             stream=True,
             verbose=False,
