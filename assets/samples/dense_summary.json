@@ -1,0 +1,22 @@
+{
+  "source": "data\\visdrone_yolo\\seed42_4000\\images\\test\\0000295_02400_d_0000033.jpg",
+  "source_type": "image",
+  "files_processed": 1,
+  "frames_processed": 1,
+  "total_detections": 89,
+  "elapsed_seconds": 8.261897500000487,
+  "fps": 0.12103757036442792,
+  "conf": 0.25,
+  "class_names": [
+    "pedestrian",
+    "people",
+    "bicycle",
+    "car",
+    "van",
+    "truck",
+    "tricycle",
+    "awning-tricycle",
+    "bus",
+    "motor"
+  ]
+}

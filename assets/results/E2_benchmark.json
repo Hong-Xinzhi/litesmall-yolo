@@ -1,0 +1,13 @@
+{
+  "variant": "E2",
+  "weights": "C:\\Users\\\u6d2a\u65b0\u5fd7\\Documents\\ChatGPT\\\u4eba\u5de5\u667a\u80fd\u5c0f\u7ec4\u4f5c\u4e1a\\runs\\experiments\\E2\\train\\weights\\best.pt",
+  "weight_mb": 6.390957832336426,
+  "imgsz": 640,
+  "params": 3145448.0,
+  "gflops": 12.4199936,
+  "fps_mean": 136.31932516704626,
+  "fps_std": 12.393807002190625,
+  "latency_ms_mean": 7.408443000076659,
+  "iterations": 100,
+  "warmup": 20
+}
