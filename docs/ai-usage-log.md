@@ -180,6 +180,7 @@ WorkBuddy 的优势：
 | 111 | 2026-12-27 | 统一基线集成验证通过 | A 贴出 `runs/integration_unified/metrics.csv` 和 4 张图。 | 确认 E0/E1/E2/E3 参数量与 GFLOPs 完全匹配预检（E0 3.012798M/8.2013696，E1 2.186846M/6.1840896，E2 3.145448M/12.4199936，E3 2.197752M/8.5851904）；E1 标记为 `is_final=True`；四组均生成训练、评估、基准结果，metrics.csv 与 4 张图正常；1 epoch mAP 仅用于集成验证。 | 提交 `src/train.py` 与 AI 记录后启动四组 50 epoch 正式训练。 | `runs/integration_unified/metrics.csv`, `runs/integration_unified/figures`, `src/train.py`, `docs/ai-usage-log.md` |
 | 112 | 2026-12-28 | 四组 50 epoch 正式训练完成 | A 贴出完整实验 metrics.csv 和 4 张图。 | 四组均完成 50 epoch。测试集指标与相对 E0 变化：E0 mAP50 0.181371 / mAP50-95 0.093778 / 3.012798M / 8.201370G / 180.51 FPS；E1 0.158542 / 0.080739 / 2.186846M / 6.184090G / 145.77 FPS（参数 -27.41%、GFLOPs -24.60%、mAP50 -2.28pct、mAP50-95 -1.30pct、FPS -19.25%）；E2 0.194202 / 0.102898 / 3.145448M / 12.419994G / 136.32 FPS（精度 +1.28pct/+0.91pct，但参数 +4.40%、GFLOPs +51.44%、FPS -24.48%）；E3 0.149610 / 0.077866 / 2.197752M / 8.585190G / 80.47 FPS（mAP50-95 -1.59pct，GFLOPs +4.68%、FPS -55.42%）。严格按预注册标准，没有任何改进模型同时满足更轻且 mAP50-95 下降≤1.0pct；E1 是预检指定的最轻候选，但属于部分达标/负结果，不能写成完全成功。 | 按如实报告原则：E1 保留为轻量化候选用于 Demo，报告明确其精度未达阈值；E2 作为 P2 提升精度但增加计算量的对照；下一步保存结果文件、最终权重并运行推理 Demo。 | `runs/experiments/metrics.csv`, `assets/figures`, `runs/experiments/E0..E3/eval/metrics.json`, `docs/ai-usage-log.md` |
 | 113 | 2026-12-28 | 推理 Demo 完成 | A 贴出高密度测试图的 summary.json、counts.csv 和输出图片。 | 使用 E1 `weights/litesmall_best.pt` 对测试集最高密度图片 `0000295_02400_d_0000033.jpg`（317 个真值目标）执行推理：conf=0.25、输出 89 个检测，pedestrian 36、people 1、car 49、van 1、truck 1、motor 1，检测图成功生成。summary 中 0.121 FPS 是单图含模型首次加载的全流程耗时，不能当作稳态模型吞吐；稳态 FPS 仍以 benchmark 为准。确认 `assets/results`、`assets/figures` 和 `weights/litesmall_best.pt` 已保存。 | 为弱化高密度图标签重叠，下一步用 20 个目标的中等密度测试图生成清晰主样例，再保存样例并提交资产。 | `runs/app_demo`, `assets/results`, `assets/figures`, `weights/litesmall_best.pt`, `docs/ai-usage-log.md` |
+| 114 | 2026-12-28 | README 草稿生成 | A 要求开始收尾与交付。 | 读取已提交的 `assets/results`、`assets/samples`、`assets/figures` 和实际指标，起草根目录 `README.md`：包含课程要求五节、Windows/Python 3.12 安装步骤、数据与权重校验值、数据准备、预检、四组训练、评估、测速、推理命令、目录结构、实际指标表、4 张图和清/高密度样例，并如实写明没有模型完全满足预设轻量化+精度标准，E1 为部分达标候选。未代决定最终报告结论，README 待 A 审核。 | README 草稿待 A 审核、提交和推送；之后补课程模板与报告，通知 B 做完整复现。 | `README.md`, `docs/ai-usage-log.md` |
 
 ## 关键决策摘要
 
@@ -209,12 +210,13 @@ WorkBuddy 的优势：
 
 ## 当前状态
 
-- A 已完成 Task 1、Task 2、Task 4、Task 5、Task 6、Task 7，并已提交和推送到 `codex/litesmall-yolo`。
-- B 的 Task 3 已通过 PR #1 合并，原始提交为 `a062727`；审查隔离测试与全量测试为 `16 passed`。
-- B 已报告通过 WorkBuddy 完成 Task 8 的 3 个代码/测试文件并提交 PR，但 A 尚未在本地或合并记录中审查该 PR。
-- 项目尚未下载 VisDrone 数据集与 `yolov8n.pt`，尚未启动真实训练，也没有实验结果、权重或最终报告数据。
-- 尚未收到并入库 `人工智能课程报告模板.docx` 原文件。
-- 公开仓库已建立：`https://github.com/Hong-Xinzhi/litesmall-yolo`；最终 public 提交检查仍需在完成所有文件后重做。
-- 尚未保存 Codex 和 WorkBuddy 的真实交互截图文件；当前有文字记录，仍需组员补充实际截图。
-- 本地仍有 `docs/ai-usage-log.md` 和 `docs/b-next-tasks.md` 的文档变更待提交。
-- 实际贡献比例、训练结果和报告表述必须由最终 Git 提交、实验日志及组员核实后填写。
+- Task 1–9 的代码、数据准备、四组 50 epoch 训练、测试集评估、稳态 FPS、图表、推理 Demo 和结果资产均已完成并推送；最新已提交资产为 `8115340 docs: add experiment results and inference samples`。
+- B 的 Task 3、Task 8、Task 9 数据文档均已通过 PR 合并；B 使用 WorkBuddy 的事实已记录，真实界面截图仍待 B 补充。
+- VisDrone 归档、`yolov8n.pt`、固定序列划分、预检结果和四组模型指标均已核对；A 的划分结果与 B 一致。
+- 严格按预设标准没有改进模型完全达标：E1 是最轻候选（参数 -27.41%、GFLOPs -24.60%），但 `mAP50-95` 下降 1.30 个百分点，超过 1.0 个百分点阈值；E2 精度最高但更重更慢；E3 两项均不占优。
+- `README.md` 草稿已生成，尚未由 A 审核提交；`docs/ai-usage-log.md` 本次更新尚未提交。
+- 尚未收到并入库课程原版 `人工智能课程报告模板.docx`，尚未完成 Word/PDF 报告。
+- B 尚未完成 Task 10 干净环境完整复现，`docs/reproducibility.md` 尚未创建。
+- Codex 与 WorkBuddy 的真实交互截图仍待保存到 `docs/ai-usage/screenshots/`。
+- 公开仓库已建立：`https://github.com/Hong-Xinzhi/litesmall-yolo`；最终未登录访问检查、压缩包 `组长姓名--报告名.zip` 和课程平台提交尚未完成。
+- 实际贡献比例和报告最终表述必须由 A、B 结合 Git 记录与实验日志核实。
