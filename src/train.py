@@ -3,7 +3,6 @@ import json
 from pathlib import Path
 
 import yaml
-from ultralytics import YOLO
 from ultralytics.models.yolo.detect import DetectionTrainer
 
 from src.models.build import build_model, load_matching_weights
@@ -33,18 +32,12 @@ def train_variant(variant: str, weights: Path, cfg: dict, p2_channels: int = 32)
     if not weights.exists():
         raise FileNotFoundError(f"Pretrained weights not found: {weights}")
     overrides = {**cfg, "model": str(weights), "mode": "train", "exist_ok": True}
-    if variant == "E0":
-        yolo = YOLO(str(weights))
-        metrics = yolo.train(**overrides)
-        trainer = yolo.trainer
-        load_info = {"matched": -1, "skipped": 0}
-    else:
-        model = build_model(variant, p2_channels=p2_channels)
-        matched, skipped = load_matching_weights(model, weights)
-        trainer = LiteDetectionTrainer(model, overrides=overrides)
-        trainer.train()
-        metrics = trainer.validator.metrics
-        load_info = {"matched": matched, "skipped": skipped}
+    model = build_model(variant, p2_channels=p2_channels)
+    matched, skipped = load_matching_weights(model, weights)
+    trainer = LiteDetectionTrainer(model, overrides=overrides)
+    trainer.train()
+    metrics = trainer.validator.metrics
+    load_info = {"matched": matched, "skipped": skipped}
     save_dir = Path(trainer.save_dir)
     write_training_summary(
         save_dir,
