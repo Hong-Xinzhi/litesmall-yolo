@@ -9,13 +9,14 @@
 - 交互记录范围：A 与各实际使用工具在本项目中的需求讨论、方案设计、代码、文档、评审和实验过程。
 - 记录原则：本文件只记录实际发生的交互和决策，不把大模型生成内容写成组员独立完成；报告第八章的最终占比和表述须由组员根据实际工作核实。
 - 隐私说明：提交到公开仓库前，应删除姓名、本机路径、账号、密钥和其他个人信息。
+- 最终仓库清理说明：为精简公开仓库，B 的任务交接文档（`b-tasks.md`、`b-next-tasks.md`、`b-task9-data.md`、`b-task10-repro.md`）、`docs/superpowers/` 和 `docs/report/` 已从当前工作树删除；课程报告 Word/PDF 已移至仓库外“人工智能小组作业_提交材料”目录单独提交。下文保留这些文件名作为历史过程记录。
 
 ## 大模型工具清单
 
 | 工具名称 | 首次登记 | 已知用途 | 模型或版本 | 待补充材料 |
 |---|---|---|---|---|
-| Codex 桌面助手 | 2026-12-15 | 需求澄清、方案设计、设计评审整理，以及后续代码/调试/文档辅助 | 会话声明基于 GPT-5 | 后续保存实际交互截图到 `docs/ai-usage/screenshots/` |
-| WorkBuddy | 2026-12-15 | A 粘贴的设计评审建议；B 用于 Task 3、Task 8 的代码/测试生成、测试执行和 commit/PR 操作 | Tencent Hunyuan Hy，快速模式 | B 需保存真实界面截图；原始提示词为 `b-tasks(1).md` +「请继续执行任务」、`b-next-tasks.md`；不要记录 PAT 明文 |
+| Codex 桌面助手 | 2026-12-15 | 需求澄清、方案设计、设计评审整理，以及后续代码/调试/文档辅助 | 会话声明基于 GPT-5 | 如条件允许，保存真实交互截图到 `docs/ai-usage/screenshots/`；不伪造截图 |
+| WorkBuddy | 2026-12-15 | A 粘贴的设计评审建议；B 用于 Task 3、Task 8 的代码/测试生成、测试执行和 commit/PR 操作 | Tencent Hunyuan Hy，快速模式 | 不再要求 B 提供界面截图；保留原始提示词与文字交接记录（Task 3/Task 8 交接文档已从最终仓库清理）；不要记录 PAT 明文 |
 
 如果后续实际使用 ChatGPT、豆包、文心一言、Claude 或其他大模型，也必须在此表登记，不得只记录 Codex 或 WorkBuddy。
 
@@ -32,7 +33,7 @@
 ### ② 环节、用途与原始提示词
 
 - B 将 `b-tasks(1).md` 和「请继续执行任务」交给 WorkBuddy，完成 Task 3 的代码、测试、commit 和 PR 操作。
-- B 将 `b-next-tasks.md` 交给 WorkBuddy，完成 Task 8 的代码、测试、commit 和 PR 操作。
+- B 将后续任务交接文档交给 WorkBuddy，完成 Task 8 的代码、测试、commit 和 PR 操作（该交接文档最终已从仓库清理）。
 - Task 3 与 Task 8 共 6 个代码/测试文件由 WorkBuddy 按仓库实施计划生成：
   - Task 3：`tests/test_dataset_preparation.py`、`src/data/prepare_dataset.py`、`src/data/validate_dataset.py`
   - Task 8：`tests/test_results_pipeline.py`、`src/aggregate_results.py`、`src/plot_results.py`
@@ -61,7 +62,7 @@ WorkBuddy 的优势：
 3. B 初次误把账号密码当作 Token；随后被引导获取 GitHub Personal Access Token 完成认证。
 4. B 本机为 Python 3.13.12，与项目计划固定的 Python 3.12 不同；复现阶段必须按 README 和 `requirements.txt` 建立一致的 Python 3.12 环境。
 
-真实 WorkBuddy 界面截图仍需 B 保存到 `docs/ai-usage/screenshots/`；文字记录不代替实际截图。
+B 的 WorkBuddy 界面截图不再作为交付要求；Task 3、Task 8 的使用事实以 B 的文字交接、原始提示词、commit 和 PR 记录留痕。
 
 ## 交互记录
 
@@ -142,13 +143,13 @@ WorkBuddy 的优势：
 | 73 | 2026-12-15 | Task 7 测试通过 | A 反馈视频冒烟测试通过。 | 确认图片零检测计数、缺失输入异常和两帧视频计数/输出文件共 3 个测试通过；只读检查工作区有两份文档修改和 Task 7 新文件。下一步指导 A 运行全量测试、提交 Task 7、单独提交计划与 AI 记录并推送。未代执行或提交。 | 进入 Task 7 Step 6；等待 A 返回全量测试和推送结果。 | `docs/ai-usage-log.md` |
 | 74 | 2026-12-15 | B 任务交接说明 | A 要求整理 B 的任务以便转交。 | 汇总 B 的 40% 职责和独立电脑协作流程：立即执行 Task 3（按序列划分、数据准备与校验），随后完成 Task 8 中结果汇总和绘图部分；后续负责数据下载/校验、Task 10 干净环境完整复现、公开仓库检查、文献与报告校对。明确 B 使用自己的分支、Git 身份和 PR，不从 A 本机代做。未代 B 执行任务。 | B 按说明克隆仓库并从 Task 3 开始；A 后续审查 PR。 | `docs/ai-usage-log.md` |
 | 75 | 2026-12-15 | 生成 B 独立任务文档 | A 询问是否可以只把 Markdown 发给 B。 | 创建 `docs/b-tasks.md`，仅包含 B 的仓库地址、分支与 Git 身份、Task 3、Task 8 B 部分、数据校验、最终复现、文献校对和 40% 职责表；详细实现代码继续引用仓库实施计划，避免在交接信息中重复粘贴大段代码。未代 B 执行任务。 | 可直接把 `docs/b-tasks.md` 文件发给 B，B 克隆仓库后按文件与实施计划执行。 | `docs/b-tasks.md`, `docs/ai-usage-log.md` |
-| 76 | 2026-12-24 | B 的 Task 3 交付 | B 通过 WorkBuddy 完成 Task 3 并反馈 PR 已发起。 | 从 B 的截图和提交记录确认：GitHub 身份 `skyfire06`，Fork 分支 `task3-visdrone-dataset`，基线 `ee3e5b0`，提交 `a062727`，变更仅含 `src/data/prepare_dataset.py`、`src/data/validate_dataset.py`、`tests/test_dataset_preparation.py`。B 使用了 WorkBuddy 辅助交付，具体提示词、模型版本和界面截图仍待 B 补充。 | PR 等待 A 审查；WorkBuddy 已登记为项目实际使用工具。 | `docs/ai-usage-log.md` |
+| 76 | 2026-12-24 | B 的 Task 3 交付 | B 通过 WorkBuddy 完成 Task 3 并反馈 PR 已发起。 | 从 B 的截图和提交记录确认：GitHub 身份 `skyfire06`，Fork 分支 `task3-visdrone-dataset`，基线 `ee3e5b0`，提交 `a062727`，变更仅含 `src/data/prepare_dataset.py`、`src/data/validate_dataset.py`、`tests/test_dataset_preparation.py`。B 使用了 WorkBuddy 辅助交付，具体提示词和模型版本在后续记录中补充；界面截图不纳入最终交付要求。 | PR 等待 A 审查；WorkBuddy 已登记为项目实际使用工具。 | `docs/ai-usage-log.md` |
 | 77 | 2026-12-24 | Task 3 PR 审查 | A 反馈 B 的 Task 3 已完成，需要审查。 | 拉取 B 的 Fork 分支到本地只读审查引用 `b/task3`；检查提交作者、基线、3 个变更文件、完整源码、测试文件和 whitespace；把 B 的提交导出到临时目录，在隔离目录运行 Task 3 测试和全量测试，结果 `16 passed`，`git diff --check` 通过。未发现阻塞合并的问题，建议保留 B 的提交作者并合并 PR。 | PR 可合并；合并后 A 同步本地分支，再让 B 继续 Task 8；B 使用 WorkBuddy 的细节需按课程第八章如实补充。 | `docs/ai-usage-log.md` |
 | 78 | 2026-12-24 | 提交邮箱公开确认 | A 确认接受公开 B 当前提交使用的学校邮箱。 | 记录 A 的决定：无需让 B 修改提交邮箱、重写提交或强制推送任务分支，可按当前 `a062727` 保留作者信息合并 PR。未代合并。 | 在 GitHub 使用 Create a merge commit 合并 Task 3 PR，保留 B 的原始提交。 | `docs/ai-usage-log.md` |
 | 79 | 2026-12-24 | Task 3 PR 已合并 | A 在 GitHub 使用 Create a merge commit 合并 PR #1。 | 记录 B 的 Task 3 已进入 `codex/litesmall-yolo` 主开发分支；下一步 A 提交并推送本地 AI 记录与 B 任务文档，再同步远端合并提交；B 同步上游最新代码后开始 Task 8。未代执行本地同步或通知 B。 | A 本地同步并推送文档；B 开始 Task 8。 | `docs/ai-usage-log.md`, `docs/b-tasks.md` |
 | 80 | 2026-12-24 | 生成 B 后续操作文档 | A 要求把 B 接下来的操作改成一个 Markdown 文件。 | 创建 `docs/b-next-tasks.md`，聚焦 Task 3 合并后的下一步：Fork 同步与 Task 8 分支、Task 8 B 部分实现和 PR、数据下载校验、最终完整复现、文献校对、WorkBuddy 使用记录补充和协作要求。未代 B 执行任务。 | 可直接把 `docs/b-next-tasks.md` 发给 B。 | `docs/b-next-tasks.md`, `docs/ai-usage-log.md` |
 | 81 | 2026-12-24 | 已完成任务代码讲解 | A 要求以代码加文字讲解目前完成的任务。 | 只读检查当前仓库文件、函数位置、配置和 Git 历史；梳理 Task 1–7 的目的、关键代码、输入输出、测试和模块关系，说明 Task 3 已合并、全量测试 16 passed，以及尚未进行真实数据训练和实验。未修改代码。 | 讲解作为 A 理解和后续报告、答辩的材料。 | `docs/ai-usage-log.md` |
-| 82 | 2026-12-24 | B 的 WorkBuddy 使用补充 | B 提供 WorkBuddy 使用事实，要求整理进报告第八章材料。 | 登记 B 使用 WorkBuddy（Tencent Hunyuan Hy，快速模式）及原始提示词；记录 Task 3 与 Task 8 共 6 个代码/测试文件、测试、commit 和 PR 内容由 AI 生成并执行，B 提供 GitHub 身份、Token 与协作决策；记录代理 502、非协作者 Fork、密码误作 Token、Python 3.13.12 与 3.12 不一致四个问题及修正。未把 AI 生成内容写成独立完成。 | B 的 WorkBuddy 使用事实进入报告第八章台账；仍需 B 补充真实界面截图和最终辅助占比。 | `docs/ai-usage-log.md` |
+| 82 | 2026-12-24 | B 的 WorkBuddy 使用补充 | B 提供 WorkBuddy 使用事实，要求整理进报告第八章材料。 | 登记 B 使用 WorkBuddy（Tencent Hunyuan Hy，快速模式）及原始提示词；记录 Task 3 与 Task 8 共 6 个代码/测试文件、测试、commit 和 PR 内容由 AI 生成并执行，B 提供 GitHub 身份、Token 与协作决策；记录代理 502、非协作者 Fork、密码误作 Token、Python 3.13.12 与 3.12 不一致四个问题及修正。未把 AI 生成内容写成独立完成。 | B 的 WorkBuddy 使用事实进入报告第八章台账；最终辅助占比由 A、B 核定；按后续决定不再要求 B 提供界面截图。 | `docs/ai-usage-log.md` |
 | 83 | 2026-12-27 | B 的 Task 8 交付 | B 反馈 Task 8 已完成并通过 WorkBuddy 发起 PR。 | 从 B 的 Fork 分支确认提交 `69e1549`，基线 `90e10f5`，作者 `skyfire06`，只新增 `src/aggregate_results.py`、`src/plot_results.py`、`tests/test_results_pipeline.py`；Task 8 的代码、测试、commit 与 PR 内容由 WorkBuddy 按交接文档和执行计划生成，B 提供身份、Token 与协作决策。 | Task 8 PR 等待 A 审查；B 部分不等于整个 Task 8 已完成，`src/run_experiments.py` 仍由 A 负责。 | `docs/ai-usage-log.md` |
 | 84 | 2026-12-27 | Task 8 PR 审查 | A 反馈 B 的 Task 8 已完成。 | 拉取 B 的 Fork 分支到本地只读审查引用 `b/task8`；检查提交作者、基线、3 个变更文件、完整源码、测试及 whitespace，确认未修改 A 负责的 `src/run_experiments.py`；在隔离目录运行 Task 8 测试得到 `1 passed`，全量测试得到 `17 passed`，`git diff --check` 通过。未发现阻塞合并的问题。 | PR 可合并；合并后 A 仍需实现 `src/run_experiments.py` 并完成 Task 8 编排部分，再进入真实数据和训练。 | `docs/ai-usage-log.md` |
 | 85 | 2026-12-27 | Task 8 PR 已合并并同步 | A 完成 Task 8 PR 合并并同步本地仓库。 | 只读确认本地 `codex/litesmall-yolo` 已包含合并提交 `29a5458`、B 的原始提交 `69e1549`、Task 8 文档提交 `1f4fee2`，工作区干净且与 `origin/codex/litesmall-yolo` 同步；`src/run_experiments.py` 尚未创建，作为下一步 A 任务。未代创建代码。 | 开始实现 `src/run_experiments.py`，测试先行，串联 E0–E3 训练、评估、基准测试和汇总。 | `docs/ai-usage-log.md` |
@@ -183,7 +184,9 @@ WorkBuddy 的优势：
 | 114 | 2026-12-28 | README 草稿生成 | A 要求开始收尾与交付。 | 读取已提交的 `assets/results`、`assets/samples`、`assets/figures` 和实际指标，起草根目录 `README.md`：包含课程要求五节、Windows/Python 3.12 安装步骤、数据与权重校验值、数据准备、预检、四组训练、评估、测速、推理命令、目录结构、实际指标表、4 张图和清/高密度样例，并如实写明没有模型完全满足预设轻量化+精度标准，E1 为部分达标候选。未代决定最终报告结论，README 待 A 审核。 | README 草稿待 A 审核、提交和推送；之后补课程模板与报告，通知 B 做完整复现。 | `README.md`, `docs/ai-usage-log.md` |
 | 115 | 2026-12-28 | B 复现模型选择 | A 询问让 B 复现 E1 还是 E0。 | 建议选择 E1：E1 是预检选定的轻量化候选，也是 `weights/litesmall_best.pt` 对应的最终交付权重；完整复现 E1 才能验证 LiteC2f 自定义模块、部分预训练权重加载、自定义训练器、评估/基准与应用权重。E0 仅能验证基线。要求 B 使用 Python 3.12 干净环境；FPS 仅在 B 与 A 使用同一 GPU 时直接比较，否则只对比精度、参数量和 GFLOPs。 | B 完整复现 E1，不在 B 机上覆盖 A 的无 GPU/版本差异结果。 | `README.md`, `docs/ai-usage-log.md` |
 | 116 | 2026-12-28 | 生成 B 的 E1 复现文档 | A 要求制作发给 B 的 Task 10 Markdown。 | 创建 `docs/b-task10-repro.md`，包含 GPU/Python 3.12 前置条件、上游同步、干净环境安装、`ultralytics-thop` 检查、数据和权重哈希、训练机划分清单哈希、E1 50 epoch 训练、测试集评估、warmup 20/100 次 FPS、A 的参考值、±0.5pct 精度对照、`docs/reproducibility.md` 模板、PR 与 AI 使用记录要求。未代 B 执行。 | 可直接把 `docs/b-task10-repro.md` 发给 B 执行 E1 完整复现。 | `docs/b-task10-repro.md`, `docs/ai-usage-log.md` |
-| 117 | 2026-12-15 | 课程报告模板文档生成 | A 提供《人工智能课程报告模板.docx》，要求“根据里面的说明创造文档”。 | 读取模板的 4 个分节、A4 页面设置、页眉页脚、样式、红色填写说明、目录和示例图；基于真实 README、实验结果、数据划分统计、AI 使用记录和代码生成 18 页报告，保留模板版式，清除所有示例文字、示例代码和示例截图，加入架构图、2 张表、实验结果图、检测样例、参考文献和代码附录；使用 Microsoft Word 导出 PDF 并逐页检查版式。 | 报告初稿已生成；封面中的班级、指导教师、两名成员学号等个人信息保留为“待填写”，截图归档项仍须补齐。 | `docs/report/基于改进YOLOv8n的无人机交通小目标轻量化检测.docx`, `docs/report/基于改进YOLOv8n的无人机交通小目标轻量化检测.pdf`, `docs/report/_work/template-report/artifact.md`, `docs/ai-usage-log.md` |
+| 117 | 2026-12-15 | 课程报告模板文档生成 | A 提供《人工智能课程报告模板.docx》，要求“根据里面的说明创造文档”。 | 读取模板的 4 个分节、A4 页面设置、页眉页脚、样式、红色填写说明、目录和示例图；基于真实 README、实验结果、数据划分统计、AI 使用记录和代码生成 18 页报告，保留模板版式，清除所有示例文字、示例代码和示例截图，加入架构图、2 张表、实验结果图、检测样例、参考文献和代码附录；使用 Microsoft Word 导出 PDF 并逐页检查版式。 | 报告初稿已生成；封面中的班级、指导教师、两名成员学号等个人信息仍待 A 填写。 | `docs/report/基于改进YOLOv8n的无人机交通小目标轻量化检测.docx`, `docs/report/基于改进YOLOv8n的无人机交通小目标轻量化检测.pdf`, `docs/ai-usage-log.md` |
+| 118 | 2026-12-15 | 交付文档收尾 | A 要求不再收集 B 的 WorkBuddy 截图，并检查仓库缺漏与 Markdown 状态。 | 更新 `.gitignore` 忽略 `.idea/` 和 `docs/report/_work/`；README 增加 B 独立复现记录链接；`docs/reproducibility.md` 修正 README 已补入上游及独立划分校验目录；`docs/ai-usage-log.md` 清理截图待补和过期状态；同步更新报告第八章与第 9 章。 | 仓库只保留最终交付文件；B 的 WorkBuddy 事实以文字、提交、PR 和复现记录留痕，不要求补截图。 | `.gitignore`, `README.md`, `docs/ai-usage-log.md`, `docs/reproducibility.md`, `docs/report/基于改进YOLOv8n的无人机交通小目标轻量化检测.docx`, `docs/report/基于改进YOLOv8n的无人机交通小目标轻量化检测.pdf` |
+| 119 | 2026-12-15 | 最终仓库清理 | A 确认课程报告单独提交，要求删除 B 的交接文档和内部过程文档并同步修改说明。 | 将最终 Word/PDF 复制到仓库外 `人工智能小组作业_提交材料`；删除 `docs/b-tasks.md`、`docs/b-next-tasks.md`、`docs/b-task9-data.md`、`docs/b-task10-repro.md`、`docs/superpowers/` 和 `docs/report/`；保留 `docs/ai-usage-log.md` 与 `docs/reproducibility.md`；更新 README 目录与历史文件说明。 | 公开仓库保留运行、实验、复现和 AI 合规所需文档；课程报告在仓库外单独提交。 | `.gitignore`, `README.md`, `docs/ai-usage-log.md`, `docs/reproducibility.md` |
 
 ## 关键决策摘要
 
@@ -199,27 +202,25 @@ WorkBuddy 的优势：
 10. 完整复现：B 在干净环境通过 README 至少完整复现一组实验，包含数据准备、训练、评估和指标对照，不只做样例推理。
 11. 数据划分：VisDrone 直接按文件名中的序列标识分组，禁止同一序列跨训练、验证或测试集合。
 12. 模型约束：LiteC2f 替换 YOLOv8n 全部 8 个 C2f 中 Bottleneck 的两个 3×3 卷积；P2 分支在 n 规模下输出通道不超过 32，预检不通过时先降到 16，仍不满足则最终模型采用 E1。
-13. AI 使用合规：登记实际使用的全部大模型工具，按报告第八章四项建立映射，截图必须保存真实文件，不伪造交互，不把辅助生成内容写成独立完成。
+13. AI 使用合规：登记实际使用的全部大模型工具，按报告第八章四项建立映射；A 的 Codex 交互尽量保存真实截图，按 A 的决定不再要求 B 提供 WorkBuddy 截图；所有文字、提交和 PR 记录均不伪造，不把辅助生成内容写成独立完成。
 
 ## 需要继续记录的材料
 
 - 后续每一轮与 Codex 的提示词、答复和是否采纳。
 - 大模型参与代码实现、调试、文档撰写和结果分析的具体文件与提交记录。
-- 将 Codex、WorkBuddy 及其他实际使用工具的真实交互截图保存到 `docs/ai-usage/screenshots/`，并记录对应轮次。
-- 补充 WorkBuddy 的具体模型/版本，以及其原始提示词和完整建议。
-- 按报告第八章四项汇总：①工具名、②环节/提示词/截图、③辅助占比与作用、④优势与问题。
+- 如继续使用 Codex，保留真实交互记录或截图；WorkBuddy 使用事实以 B 的文字交接、原始提示词、commit、PR 和复现记录留痕，不再要求 B 补截图。
+- 按报告第八章四项汇总：①工具名、②环节/提示词/交互记录、③辅助占比与作用、④优势与问题。
 - 大模型辅助工作的实际占比，以及组员独立完成的核心设计和实验分析；占比在项目完成后按提交和任务证据估算。
 - 记录使用大模型过程中出现的错误、局限和人工修正过程，包括 WorkBuddy 的“单横线”建议经原图核验后未采纳。
 
 ## 当前状态
 
-- Task 1–9 的代码、数据准备、四组 50 epoch 训练、测试集评估、稳态 FPS、图表、推理 Demo 和结果资产均已完成并推送；最新已提交资产为 `8115340 docs: add experiment results and inference samples`。
-- B 的 Task 3、Task 8、Task 9 数据文档均已通过 PR 合并；B 使用 WorkBuddy 的事实已记录，真实界面截图仍待 B 补充。
+- Task 1–10 的代码、数据准备、四组 50 epoch 训练、测试集评估、稳态 FPS、图表、推理 Demo、结果资产和独立复现均已完成；最新已提交文档为 `c3e6c87 docs: finalize report and reproduction records`。
+- B 的 Task 3、Task 8、Task 9 和 Task 10 均已通过 PR 合并；B 使用 WorkBuddy 的事实已记录，按 A 的决定不再要求 B 提供界面截图。
 - VisDrone 归档、`yolov8n.pt`、固定序列划分、预检结果和四组模型指标均已核对；A 的划分结果与 B 一致。
 - 严格按预设标准没有改进模型完全达标：E1 是最轻候选（参数 -27.41%、GFLOPs -24.60%），但 `mAP50-95` 下降 1.30 个百分点，超过 1.0 个百分点阈值；E2 精度最高但更重更慢；E3 两项均不占优。
-- `README.md` 草稿已生成，尚未由 A 审核提交；`docs/ai-usage-log.md` 本次更新尚未提交。
-- 课程原版 `人工智能课程报告模板.docx` 已归档；已按模板生成 18 页 Word/PDF 报告初稿，封面个人信息与真实 AI 交互截图仍待补充。
-- B 尚未完成 Task 10 干净环境完整复现，`docs/reproducibility.md` 尚未创建。
-- Codex 与 WorkBuddy 的真实交互截图仍待保存到 `docs/ai-usage/screenshots/`。
+- `README.md`、`docs/ai-usage-log.md` 和 `docs/reproducibility.md` 保留在公开仓库；最终课程报告 Word/PDF 已移至仓库外“人工智能小组作业_提交材料”目录单独提交，报告封面中的班级、指导教师、学号等个人信息仍待 A 填写。
+- Task 10 已在独立 Python 3.12.10 环境中完成并合并，`docs/reproducibility.md` 已入库；结果为 PASS，两项 mAP 在 ±0.5 个百分点容差内，FPS 三次实测存在波动。
+- Codex 真实交互截图可按实际情况保存；WorkBuddy 截图不再作为交付要求，不以生成内容替代真实记录。
 - 公开仓库已建立：`https://github.com/Hong-Xinzhi/litesmall-yolo`；最终未登录访问检查、压缩包 `组长姓名--报告名.zip` 和课程平台提交尚未完成。
 - 实际贡献比例和报告最终表述必须由 A、B 结合 Git 记录与实验日志核实。

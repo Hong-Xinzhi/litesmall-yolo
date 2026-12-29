@@ -202,7 +202,7 @@ runs/app_demo/
 │  └─ samples/                     # 清晰与高密度检测样例
 ├─ docs/
 │  ├─ ai-usage-log.md              # AI 使用记录（报告第八章来源）
-│  └─ superpowers/                 # 设计与实施计划
+│  └─ reproducibility.md           # B 的 E1 独立复现记录
 ├─ weights/
 │  └─ litesmall_best.pt            # 预检选定 E1 权重
 ├─ requirements.txt
@@ -265,5 +265,7 @@ runs/app_demo/
 - LiteC2f 降低了参数量、GFLOPs 和模型体积，但在 RTX 5060 上没有带来更高 FPS，说明“FLOPs 更低”不等于“GPU 延迟更低”；深度卷积在 GPU 上的硬件利用率可能较差。
 - E1 的 `mAP50-95` 下降 1.30 个百分点，比预设允许的 1.0 个百分点多 0.30 个百分点，因此应作为负结果或部分达标分析，而不是隐藏或修改阈值。
 - 数据集子集和 50 epoch 训练预算有限；后续可尝试更长训练、蒸馏或 TensorRT/INT8 部署，但这些不在本项目范围内。
+
+B 在独立 Python 3.12.10 环境中完成了 E1 的 50 epoch 复现：参数量 2,186,846 与 GFLOPs 6.1840896 逐位一致，mAP50 和 mAP50-95 相对 A 的结果分别下降 0.482 和 0.350 个百分点，均在 ±0.5 个百分点容差内；FPS 三次实测存在明显波动。完整记录见 [docs/reproducibility.md](docs/reproducibility.md)。
 
 数据使用和第三方许可说明见 [data/README.md](data/README.md)。Ultralytics 依赖受 AGPL-3.0 约束；VisDrone 数据按 CC BY-NC-SA 3.0 仅用于非商业研究。AI 使用记录见 [docs/ai-usage-log.md](docs/ai-usage-log.md)。

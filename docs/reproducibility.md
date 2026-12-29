@@ -1,7 +1,7 @@
 # E1 Independent Reproduction Record
 
 - Reproducer: B（GitHub `skyfire06`）
-- Repository commit: `8115340e2567224dadf0a29d8271816ed78bee24`（`Hong-Xinzhi/litesmall-yolo:codex/litesmall-yolo`；复现时根目录 `README.md` 尚未推送到上游，由 A 通过微信直接提供，内容与本仓库一致）
+- Repository commit: `8115340e2567224dadf0a29d8271816ed78bee24`（`Hong-Xinzhi/litesmall-yolo:codex/litesmall-yolo`；复现时根目录 `README.md` 尚未推送到上游，由 A 通过微信直接提供；后续提交 `faef546` 已将 `README.md` 正式加入上游）
 - Date: 2026-12-28 23:15 – 2026-12-29 00:00 (GMT+8)
 - Operating system: Windows 11 (`Windows-11-10.0.26300-SP0`)
 - CPU / GPU: `AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD` / `NVIDIA GeForce RTX 5060 Laptop GPU`（8150 MiB，26 SMs，Compute Capability 12.0，驱动 591.86，CUDA 13.1）
@@ -25,11 +25,11 @@ python312/python.exe -m pytest -q
 
 CUDA 验证输出：`2.11.0+cu128 12.8 8.0 NVIDIA GeForce RTX 5060 Laptop GPU`；`thop.profile` 签名含 `stride`、`min_cells`；`pytest -q` → `20 passed`。
 
-数据准备与校验（在 Python 3.12.10 下独立重跑至 `seed42_4000_312`，并与 `seed42_4000` 使用同一命令参数）：
+数据准备与校验（在 Python 3.12.10 下独立重跑至 `seed42_4000_312`，并与 `seed42_4000` 核对同一划分；后续训练和评估使用同一数据目录 `seed42_4000`）：
 
 ```bash
-python312/python.exe -m src.data.prepare_dataset --raw-train 'data\visdrone_raw\VisDrone2019-DET-train' --raw-val 'data\visdrone_raw\VisDrone2019-DET-val' --output 'data\visdrone_yolo\seed42_4000' --seed 42 --target-total 4000 --train-ratio 0.875
-python312/python.exe -m src.data.validate_dataset --dataset 'data\visdrone_yolo\seed42_4000'
+python312/python.exe -m src.data.prepare_dataset --raw-train 'data\visdrone_raw\VisDrone2019-DET-train' --raw-val 'data\visdrone_raw\VisDrone2019-DET-val' --output 'data\visdrone_yolo\seed42_4000_312' --seed 42 --target-total 4000 --train-ratio 0.875
+python312/python.exe -m src.data.validate_dataset --dataset 'data\visdrone_yolo\seed42_4000_312'
 ```
 
 `validate_dataset` 输出：`{'images': 4599, 'labels': 4599, 'boxes': 253716, 'test_sequences': [548 个序列 ID]}`；train 3681 张 / 1176 序列 / 196069 框，val 370 张 / 160 序列 / 19044 框，test 548 张 / 548 序列 / 38603 框，三集合序列互不相交。在 Python 3.12.10 下独立重跑得到的 `split_manifest.csv` SHA256 与 A 的参考值完全一致。
@@ -68,12 +68,12 @@ python312/python.exe -m src.benchmark --weights 'runs\repro_E1\train\weights\bes
 1. 官方 `python-3.12.10-amd64.exe` 静默安装停在 `Detect complete`，进程无窗口且无 MSI 活动；终止后改用 python.org 官方 `python-3.12.10-embed-amd64.zip` + `get-pip.py`，在 `python312._pth` 取消注释 `import site`，并加入 `sitecustomize.py` 使当前工作目录可导入。免安装版不含 `venv` 模块，因此依赖直接安装在该独立 Python 3.12.10 解释器的 `Lib/site-packages`，与系统 Python 3.14 / WorkBuddy 内置 3.13 完全隔离。
 2. PyPI 官方源下载速度很慢，改为清华镜像安装小型依赖；2.75 GB 的 `torch-2.11.0+cu128` 与 `torchvision-0.26.0+cu128` 轮子从 `download.pytorch.org` 使用 `curl -C -` 断点续传下载后本地安装。
 3. 首次下载期间因关机中断，恢复后按断点续传补齐，未影响环境完整性。
-4. 复现时上游 `codex/litesmall-yolo` 根目录尚无 `README.md`，由 A 通过微信提供并放入本地仓库根目录；建议 A 将 `README.md` 推送到上游以满足 Task 10 的前置条件。
+4. 复现时上游 `codex/litesmall-yolo` 根目录尚无 `README.md`，由 A 通过微信提供并放入本地仓库根目录；后续提交 `faef546` 已将 `README.md` 正式补入上游。
 5. Windows 下 `--workers 2` 正常，显存峰值 2.93 GB，无需改为 `--workers 0` 或降低 batch。
 
 ## AI 使用说明
 
-本次复现使用 WorkBuddy（Tencent Hunyuan Hy，快速模式）。原始提示词为 `b-task10-repro.md` 与 A 提供的 `README.md`。环境安装、校验命令、训练/评估/基准命令及其执行、结果对照与本记录文档均由 AI 按 Task 10 规格生成并执行；用户提供了 Python 3.12 安装决策、关机中断与恢复指令，并负责向 A 转交 PR 与结果。未使用 AI 伪造或复制 A 的复现数据，所有数值均来自 B 本机实际运行输出。
+本次复现使用 WorkBuddy（Tencent Hunyuan Hy，快速模式）。原始提示词为 B 的 Task 10 复现任务说明（该交接文档已从最终仓库清理）与 A 提供的 `README.md`。环境安装、校验命令、训练/评估/基准命令及其执行、结果对照与本记录文档均由 AI 按 Task 10 规格生成并执行；用户提供了 Python 3.12 安装决策、关机中断与恢复指令，并负责向 A 转交 PR 与结果。未使用 AI 伪造或复制 A 的复现数据，所有数值均来自 B 本机实际运行输出。
 
 ## Result: PASS
 
