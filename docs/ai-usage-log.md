@@ -181,6 +181,9 @@ WorkBuddy 的优势：
 | 112 | 2026-12-28 | 四组 50 epoch 正式训练完成 | A 贴出完整实验 metrics.csv 和 4 张图。 | 四组均完成 50 epoch。测试集指标与相对 E0 变化：E0 mAP50 0.181371 / mAP50-95 0.093778 / 3.012798M / 8.201370G / 180.51 FPS；E1 0.158542 / 0.080739 / 2.186846M / 6.184090G / 145.77 FPS（参数 -27.41%、GFLOPs -24.60%、mAP50 -2.28pct、mAP50-95 -1.30pct、FPS -19.25%）；E2 0.194202 / 0.102898 / 3.145448M / 12.419994G / 136.32 FPS（精度 +1.28pct/+0.91pct，但参数 +4.40%、GFLOPs +51.44%、FPS -24.48%）；E3 0.149610 / 0.077866 / 2.197752M / 8.585190G / 80.47 FPS（mAP50-95 -1.59pct，GFLOPs +4.68%、FPS -55.42%）。严格按预注册标准，没有任何改进模型同时满足更轻且 mAP50-95 下降≤1.0pct；E1 是预检指定的最轻候选，但属于部分达标/负结果，不能写成完全成功。 | 按如实报告原则：E1 保留为轻量化候选用于 Demo，报告明确其精度未达阈值；E2 作为 P2 提升精度但增加计算量的对照；下一步保存结果文件、最终权重并运行推理 Demo。 | `runs/experiments/metrics.csv`, `assets/figures`, `runs/experiments/E0..E3/eval/metrics.json`, `docs/ai-usage-log.md` |
 | 113 | 2026-12-28 | 推理 Demo 完成 | A 贴出高密度测试图的 summary.json、counts.csv 和输出图片。 | 使用 E1 `weights/litesmall_best.pt` 对测试集最高密度图片 `0000295_02400_d_0000033.jpg`（317 个真值目标）执行推理：conf=0.25、输出 89 个检测，pedestrian 36、people 1、car 49、van 1、truck 1、motor 1，检测图成功生成。summary 中 0.121 FPS 是单图含模型首次加载的全流程耗时，不能当作稳态模型吞吐；稳态 FPS 仍以 benchmark 为准。确认 `assets/results`、`assets/figures` 和 `weights/litesmall_best.pt` 已保存。 | 为弱化高密度图标签重叠，下一步用 20 个目标的中等密度测试图生成清晰主样例，再保存样例并提交资产。 | `runs/app_demo`, `assets/results`, `assets/figures`, `weights/litesmall_best.pt`, `docs/ai-usage-log.md` |
 | 114 | 2026-12-28 | README 草稿生成 | A 要求开始收尾与交付。 | 读取已提交的 `assets/results`、`assets/samples`、`assets/figures` 和实际指标，起草根目录 `README.md`：包含课程要求五节、Windows/Python 3.12 安装步骤、数据与权重校验值、数据准备、预检、四组训练、评估、测速、推理命令、目录结构、实际指标表、4 张图和清/高密度样例，并如实写明没有模型完全满足预设轻量化+精度标准，E1 为部分达标候选。未代决定最终报告结论，README 待 A 审核。 | README 草稿待 A 审核、提交和推送；之后补课程模板与报告，通知 B 做完整复现。 | `README.md`, `docs/ai-usage-log.md` |
+| 115 | 2026-12-28 | B 复现模型选择 | A 询问让 B 复现 E1 还是 E0。 | 建议选择 E1：E1 是预检选定的轻量化候选，也是 `weights/litesmall_best.pt` 对应的最终交付权重；完整复现 E1 才能验证 LiteC2f 自定义模块、部分预训练权重加载、自定义训练器、评估/基准与应用权重。E0 仅能验证基线。要求 B 使用 Python 3.12 干净环境；FPS 仅在 B 与 A 使用同一 GPU 时直接比较，否则只对比精度、参数量和 GFLOPs。 | B 完整复现 E1，不在 B 机上覆盖 A 的无 GPU/版本差异结果。 | `README.md`, `docs/ai-usage-log.md` |
+| 116 | 2026-12-28 | 生成 B 的 E1 复现文档 | A 要求制作发给 B 的 Task 10 Markdown。 | 创建 `docs/b-task10-repro.md`，包含 GPU/Python 3.12 前置条件、上游同步、干净环境安装、`ultralytics-thop` 检查、数据和权重哈希、训练机划分清单哈希、E1 50 epoch 训练、测试集评估、warmup 20/100 次 FPS、A 的参考值、±0.5pct 精度对照、`docs/reproducibility.md` 模板、PR 与 AI 使用记录要求。未代 B 执行。 | 可直接把 `docs/b-task10-repro.md` 发给 B 执行 E1 完整复现。 | `docs/b-task10-repro.md`, `docs/ai-usage-log.md` |
+| 117 | 2026-12-15 | 课程报告模板文档生成 | A 提供《人工智能课程报告模板.docx》，要求“根据里面的说明创造文档”。 | 读取模板的 4 个分节、A4 页面设置、页眉页脚、样式、红色填写说明、目录和示例图；基于真实 README、实验结果、数据划分统计、AI 使用记录和代码生成 18 页报告，保留模板版式，清除所有示例文字、示例代码和示例截图，加入架构图、2 张表、实验结果图、检测样例、参考文献和代码附录；使用 Microsoft Word 导出 PDF 并逐页检查版式。 | 报告初稿已生成；封面中的班级、指导教师、两名成员学号等个人信息保留为“待填写”，截图归档项仍须补齐。 | `docs/report/基于改进YOLOv8n的无人机交通小目标轻量化检测.docx`, `docs/report/基于改进YOLOv8n的无人机交通小目标轻量化检测.pdf`, `docs/report/_work/template-report/artifact.md`, `docs/ai-usage-log.md` |
 
 ## 关键决策摘要
 
@@ -215,7 +218,7 @@ WorkBuddy 的优势：
 - VisDrone 归档、`yolov8n.pt`、固定序列划分、预检结果和四组模型指标均已核对；A 的划分结果与 B 一致。
 - 严格按预设标准没有改进模型完全达标：E1 是最轻候选（参数 -27.41%、GFLOPs -24.60%），但 `mAP50-95` 下降 1.30 个百分点，超过 1.0 个百分点阈值；E2 精度最高但更重更慢；E3 两项均不占优。
 - `README.md` 草稿已生成，尚未由 A 审核提交；`docs/ai-usage-log.md` 本次更新尚未提交。
-- 尚未收到并入库课程原版 `人工智能课程报告模板.docx`，尚未完成 Word/PDF 报告。
+- 课程原版 `人工智能课程报告模板.docx` 已归档；已按模板生成 18 页 Word/PDF 报告初稿，封面个人信息与真实 AI 交互截图仍待补充。
 - B 尚未完成 Task 10 干净环境完整复现，`docs/reproducibility.md` 尚未创建。
 - Codex 与 WorkBuddy 的真实交互截图仍待保存到 `docs/ai-usage/screenshots/`。
 - 公开仓库已建立：`https://github.com/Hong-Xinzhi/litesmall-yolo`；最终未登录访问检查、压缩包 `组长姓名--报告名.zip` 和课程平台提交尚未完成。
