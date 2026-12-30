@@ -1,5 +1,7 @@
 .venv/
 .idea/
+.presentation-build/
+.presentation-output/
 __pycache__/
 *.py[cod]
 .pytest_cache/
