@@ -82,7 +82,8 @@ data/
       └─ split_manifest.csv
 
 weights/
-└─ yolov8n.pt                         # 已忽略，不提交 Git
+├─ yolov8n.pt                         # 官方预训练权重，已忽略，不提交 Git
+└─ litesmall_best.pt                  # E1 演示权重，随仓库提供（约 4.66 MB）
 ```
 
 原始数量核对：`VisDrone2019-DET-train` 6,471 张图片 / 6,471 个标注；`VisDrone2019-DET-val` 548 张图片 / 548 个标注。
@@ -105,6 +106,8 @@ python -m src.data.validate_dataset --dataset 'data/visdrone_yolo/seed42_4000'
 
 脚本按文件名 `_d_` 前缀提取序列 ID，保证同一序列不跨 train/val/test；默认从官方 train 按序列抽取约 4000 张并按约 7:1 分 train/val，官方 val 作为 test；输出 `dataset.yaml`、`split_manifest.csv` 与 `images/`、`labels/` 目录。
 
-## 8. 不得提交 Git 的内容
+## 8. 不得提交 Git 的内容与演示权重说明
 
-VisDrone 原始压缩包与解压图片/标注、`yolov8n.pt` 等权重文件、转换后的 YOLO 数据集、训练输出均**不得提交到 Git**。仓库 `.gitignore` 已忽略 `data/visdrone_raw/`、`data/visdrone_yolo/`、`*.zip`、`runs/` 与 `weights/*.pt`。不同机器应使用上述相同官方归档、相同 SHA256、相同脚本和同一种子 `42` 重建数据。
+VisDrone 原始压缩包与解压图片/标注、`yolov8n.pt` 等官方预训练权重、转换后的 YOLO 数据集、训练输出均**不得提交到 Git**。仓库 `.gitignore` 已忽略 `data/visdrone_raw/`、`data/visdrone_yolo/`、`*.zip`、`runs/` 与 `weights/*.pt`。
+
+为便于直接运行仓库中的推理样例，最终选定的 E1 演示权重 `weights/litesmall_best.pt` 通过 `.gitignore` 的 `!weights/litesmall_best.pt` 规则随仓库提供，文件大小 4,663,489 字节（约 4.66 MB），SHA256 为 `897896c5e9830692f9b2ca284c3c4fbca1754ab2062c4aa3c75177d3d1e80244`。该文件用于直接运行推理样例；不同机器复现训练时，应使用上述相同官方归档、相同 SHA256、相同脚本和同一种子 `42` 重建数据，并由训练流程生成新的权重文件。
